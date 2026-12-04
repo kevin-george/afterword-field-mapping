@@ -1,0 +1,35 @@
+{
+  "_note": "Properties and option lists that the real document templates use but 'Vital json example.docx' does not contain. Taken from 'Example Document JSON.json'; replace with the full property list when available.",
+  "add": [
+    {"name": "addressCountry", "type": "text", "label": "Decedent's residence country", "section": "Decedent's Name"},
+    {"name": "ageHours", "type": "text", "label": "Age (hours, if under 1 day)", "section": "Decedent's Name"},
+    {"name": "ageMinutes", "type": "text", "label": "Age (minutes, if under 1 hour)", "section": "Decedent's Name"},
+    {"name": "alaskaEnrolledOne", "type": "text", "label": "Alaska Native enrolled tribe (primary)", "section": "Decedent's Name"},
+    {"name": "alaskaEnrolledTwo", "type": "text", "label": "Alaska Native enrolled tribe (secondary)", "section": "Decedent's Name"},
+    {"name": "birth_addressCounty", "type": "text", "label": "Place of birth: county", "section": "Decedent's Name"},
+    {"name": "decedentAddressStreetCombined", "type": "text", "label": "Decedent's residence: full street address (street and apt in one line)", "section": "Decedent's Name"},
+    {"name": "demogHispanicOrigin", "type": "select", "label": "Hispanic / Latino origin", "section": "Decedent's Name",
+     "choices": ["Yes, other Spanish/Hispanic/Latino", "Yes, Cuban", "No, not Spanish/Hispanic/Latino", "Yes, Mexican, Mexican American, Chicano", "Yes, Puerto Rican"]},
+    {"name": "demogHispanicOriginOther", "type": "text", "label": "Hispanic origin: other, specify", "section": "Decedent's Name"},
+    {"name": "demogRaceOther", "type": "text", "label": "Race: other, specify", "section": "Decedent's Name"},
+    {"name": "fatherNameSuffix", "type": "text", "label": "Father: name suffix (Jr, II...)", "section": "Decedent's Name"},
+    {"name": "mothersNameSuffix", "type": "text", "label": "Mother: name suffix (Jr, II...)", "section": "Decedent's Name"},
+    {"name": "spouse_NameSuffix", "type": "text", "label": "Spouse: name suffix (Jr, II...)", "section": "Decedent's Name"},
+    {"name": "suffix", "type": "text", "label": "Decedent's name suffix (Jr, II...)", "section": "Decedent's Name"},
+    {"name": "inStateAZ", "type": "text", "label": "Length of time in Arizona: number", "section": "Decedent's Name"},
+    {"name": "inStateAZDays", "type": "select", "label": "Length of time in Arizona: unit", "section": "Decedent's Name",
+     "choices": ["Unknown", "In Transit", "Months", "Hours", "Weeks", "Years", "Minutes", "Days"]},
+    {"name": "main_fullAddress", "type": "text", "label": "Main contact (informant): full mailing address in one line", "section": "Informant / Main contact"},
+    {"name": "main_nameSuffix", "type": "text", "label": "Main contact (informant): name suffix (Jr, II...)", "section": "Informant / Main contact"},
+    {"name": "otherAsian", "type": "text", "label": "Race: other Asian, specify", "section": "Decedent's Name"},
+    {"name": "otherPacificIslander", "type": "text", "label": "Race: other Pacific Islander, specify", "section": "Decedent's Name"},
+    {"name": "releaseForm", "type": "text", "label": "Release form / HRRF reference", "section": "Case details"},
+    {"name": "residedInTribal", "type": "boolean", "label": "Resided on a tribal community?", "section": "Decedent's Name"},
+    {"name": "residedInTribalName", "type": "text", "label": "Name of the tribal community resided on", "section": "Decedent's Name"}
+  ],
+  "patch": {
+    "demogRace": {"type": "multiSelect", "choices": ["American Indian/ Alaska Native", "Other Asian", "Guamanian or Chamorro", "Refused", "Unknown", "Native Hawaiian", "Korean", "Chinese", "Black/ African American", "Vietnamese", "Other", "Samoan", "Other Pacific Islander", "Filipino", "White", "Not Obtainable", "Japanese", "Asian Indian"]},
+    "sex": {"choices": ["Male", "Female"]},
+    "highestEducation": {"choices": ["Graduate Equivalence Degree", "Some high school", "High School Graduate", "Some college", "9th - 12th Grade, No Diploma", "8th Grade or Less", "Bachelor's Degree", "Doctorate", "Unknown", "Associate's Degree", "Master's Degree"]}
+  }
+}
