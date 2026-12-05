@@ -20,6 +20,7 @@ Pick a mode at the top of the page:
 
 1. **Read completed forms.** Upload filled forms for one person. The tool copies their values into Afterword's fields, which you can edit.
 2. **Set up a blank form.** Upload a blank fillable PDF. The tool builds the form's Afterword `fieldMapping`. Check the table, fix anything wrong, then click **Download fieldMapping**.
+3. **Read a price list** (in progress). Upload a funeral home's General Price List (PDF or Word). A document-extraction model (NuExtract3, local; install with `ollama pull numind/nuextract3:Q6_K`) reads the pages as images, so scans and odd layouts work too. It reads every item, its price as written and the kind of price (single, range, starting at, included, not offered), and matches it to a standard item from the FTC Funeral Rule list. Code does no parsing (no regular expressions). It checks that each name and price is printed in the document's text and each amount matches the price as written. Anything that does not match is flagged, as is any item the FTC requires that has no line. Check the table, then click **Download CSV**. The CSV columns are provisional until Afterword shares its import format.
 
 The AI only picks which Afterword property each box holds. Everything else follows fixed rules taken from Afterword's own examples (see `template.py`). Anything unsure is listed under review notes, and boxes that match nothing are left empty.
 
@@ -32,4 +33,7 @@ The AI only picks which Afterword property each box holds. Everything else follo
 | `formread.py` | Reads fillable PDFs |
 | `static/index.html` | The page |
 | `schema/` | Afterword's property list, plus extras seen in their templates |
+| `pricelist.py` | "Read a price list": extraction template, standard items, checks, CSV |
+| `samples/` | Made-up price lists (invented homes and prices) with hand-written answers, for testing |
+| `eval_pricelist.py` | Scores a price list against answers: `.venv/bin/python eval_pricelist.py list.pdf answers.json` |
 | `eval_template.py` | Scores the output against a real Afterword export: `.venv/bin/python eval_template.py form.pdf export.json` |

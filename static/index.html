@@ -45,6 +45,16 @@
   .field.review input { border-color: #e53935; }
   #tpl { display: none; flex: 1; min-height: 0; overflow: auto; padding: .25rem 1rem 2rem; }
   body.tpl #tpl { display: block; } body.tpl #form, body.tpl .tools.fill { display: none; }
+  #pl { display: none; flex: 1; min-height: 0; overflow: auto; padding: .25rem 1rem 2rem; }
+  body.pl #pl { display: block; } body.pl #form, body.pl .tools.fill { display: none; }
+  #pl table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  #pl th { text-align: left; font-size: .75rem; color: #666; padding: .3rem .3rem; position: sticky; top: 0; background: #fff; z-index: 1; }
+  #pl td { padding: .2rem .3rem; border-top: 1px solid #eee; vertical-align: top; }
+  #pl td small { display: block; color: #888; font-size: 11px; }
+  #pl input, #pl select { width: 100%; font: inherit; font-size: .85rem; padding: .15rem .25rem; }
+  #pl input.num { width: 6.5em; } #pl tr.flagged td:first-child { box-shadow: inset 3px 0 #e53935; }
+  #pl .flag { color: #c62828; } #pl tr.edited input, #pl tr.edited select { border-color: #1e88e5; }
+  #pl button.del { padding: 0 .4rem; font-size: .9rem; }
   #tpl table { width: 100%; border-collapse: collapse; font-size: .85rem; }
   #tpl th { text-align: left; font-size: .75rem; color: #666; padding: .3rem .4rem; position: sticky; top: 0; background: #fff; }
   #tpl td { padding: .2rem .4rem; border-top: 1px solid #eee; vertical-align: top; }
@@ -55,6 +65,7 @@
   .tools button { padding: .2rem .6rem; font-size: .85rem; }
   @media (max-width: 800px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } .pane + .pane { border-left: 0; border-top: 1px solid #ddd; } }
   @media (prefers-color-scheme: dark) {
+    #pl th, #tpl th { background: #1a1a1a; }
     body { background: #1a1a1a; color: #ddd; } header, .pane + .pane, .pane h2 { border-color: #333; }
     #out { background: #262626; } details, .field, .tools { border-color: #333; } .field.mapped input { background: #1f3a22; color: #eee; } #status, .pane h2 { color: #999; } #banner .err { background: #3b1a1a; color: #ffb4ab; } #banner .warn { background: #3a3000; color: #ffe082; }
   }
@@ -66,6 +77,7 @@
   <select id="mode" title="What are you uploading?">
     <option value="fill">Read completed forms</option>
     <option value="template">Set up a blank form</option>
+    <option value="price">Read a price list</option>
   </select>
   <input type="file" id="file" accept=".pdf,.docx" multiple>
   <button id="go">Read forms</button>
@@ -78,6 +90,11 @@
       <span id="tplsum"></span><span style="flex:1"></span>
       <button id="tplcopy">Copy fieldMapping</button><button id="tpldl">Download fieldMapping</button>
     </div>
+    <div class="tools" id="plbar" hidden>
+      <span id="plsum"></span><span style="flex:1"></span>
+      <label><input type="checkbox" id="plFlagged"> Only flagged</label>
+      <button id="plcsv">Download CSV</button>
+    </div>
     <div class="tools fill">
       <label><input type="checkbox" id="onlyMapped"> Only mapped</label>
       <label><input type="checkbox" id="onlyReview"> Needs review <span id="reviewCount"></span></label>
@@ -87,7 +104,7 @@
     </div>
     <div id="banner"></div>
     <div id="form"><div class="msg">Choose file(s) and click “Read forms”.</div></div>
-    <div id="tpl"></div></section>
+    <div id="tpl"></div><div id="pl"></div></section>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -234,6 +251,7 @@ $('download').onclick = () => {
 
 $('go').onclick = async () => {
   if ($('mode').value === 'template') return runTemplate();
+  if ($('mode').value === 'price') return runPrice();
   if (!files.length) { $('form').replaceChildren(el('div', {className: 'msg'}, 'Pick at least one file first.')); return; }
   await schemaReady;
   const fd = new FormData();
@@ -272,13 +290,15 @@ $('go').onclick = async () => {
 let tpl = null, tplSchema = [];
 const NONE = '';
 $('mode').onchange = () => {
-  const t = $('mode').value === 'template';
+  const m = $('mode').value, t = m === 'template', p = m === 'price';
   document.body.classList.toggle('tpl', t);
-  $('tplbar').hidden = !t;
-  $('file').multiple = !t;
-  $('go').textContent = t ? 'Set up form' : 'Read forms';
-  $('summary').textContent = '';
+  document.body.classList.toggle('pl', p);
+  $('tplbar').hidden = !t; $('plbar').hidden = !p;
+  $('file').multiple = m === 'fill';
+  $('go').textContent = t ? 'Set up form' : p ? 'Read price list' : 'Read forms';
+  $('summary').textContent = ''; banner('', '');
   $('tpl').replaceChildren(t ? el('div', {className: 'msg'}, 'Choose a blank fillable PDF and click “Set up form”.') : '');
+  $('pl').replaceChildren(p ? el('div', {className: 'msg'}, 'Choose a price list (PDF or Word) and click “Read price list”.') : '');
 };
 const tplSource = () => Object.fromEntries(tpl.fields.map(f => [f.id, tpl.matches[f.id] || {prop: NONE}]));
 async function assemble() {
@@ -345,6 +365,80 @@ async function runTemplate() {
       break;
     }
   } catch (e) { banner('err', 'Error: ' + e.message); $('tpl').replaceChildren(); }
+  finally {
+    clearInterval(tick); $('status').textContent = `Done in ${Math.round((Date.now() - t0) / 1000)}s`;
+    $('go').disabled = false; $('file').disabled = false; $('mode').disabled = false;
+  }
+}
+
+// ---- price list mode: a home's General Price List -> rows matched to standard items ----
+let pl = null, plStd = [];
+const PRICE_TYPES = [['amount', 'Price'], ['range', 'Range'], ['from', 'Starting at'], ['included', 'Included'], ['na', 'Not offered'], ['ask', 'Call / varies']];
+function renderPl() {
+  const groups = new Map();
+  plStd.forEach(s => { if (!groups.has(s.group)) groups.set(s.group, el('optgroup', {label: s.group}));
+    groups.get(s.group).append(el('option', {value: s.id}, s.label)); });
+  const only = $('plFlagged').checked;
+  const rows = pl.rows.map((r, i) => {
+    if (only && !r.flags.length) return null;
+    const tr = el('tr', {className: r.flags.length ? 'flagged' : ''});
+    const edited = () => { tr.classList.add('edited'); };
+    const inp = (key, cls) => { const x = el('input', {value: r[key] ?? '', className: cls || ''}); x.oninput = () => { r[key] = x.value; edited(); }; return x; };
+    const type = el('select', {}, ...PRICE_TYPES.map(([v, l]) => el('option', {value: v}, l)));
+    type.value = r.type; type.onchange = () => { r.type = type.value; edited(); };
+    const std = el('select'); std.append(...[...groups.values()].map(g => g.cloneNode(true))); std.value = r.standard;
+    std.onchange = () => { r.standard = std.value; edited(); };
+    const del = el('button', {className: 'del', title: 'Remove this row'}, '×');
+    del.onclick = () => { pl.rows.splice(i, 1); renderPl(); };
+    tr.append(
+      el('td', {}, String(r.line)),
+      el('td', {}, inp('name'), el('small', {}, r.section), ...r.flags.map(f => el('small', {className: 'flag'}, f))),
+      el('td', {}, el('span', {}, r.price_text || '—'), el('small', {title: r.source}, (r.source || '').slice(0, 60))),
+      el('td', {}, type), el('td', {}, inp('price', 'num')), el('td', {}, inp('price_max', 'num')), el('td', {}, inp('unit', 'num')),
+      el('td', {}, std), el('td', {}, del));
+    return tr;
+  }).filter(Boolean);
+  const head = el('tr', {}, ...['Line', 'Item', 'As written', 'Type', 'Price', 'Up to', 'Per', 'Standard item', ''].map(h => el('th', {}, h)));
+  $('pl').replaceChildren(el('table', {}, el('thead', {}, head), el('tbody', {}, ...rows)),
+    ...(pl.notes.length ? [el('details', {open: true}, el('summary', {}, `Review notes (${pl.notes.length})`),
+      ...pl.notes.map(n => el('div', {className: 'field'}, el('label', {}, n.item), el('span', {}, n.note),
+        ...(n.row ? [el('button', {type: 'button', onclick: () => {  // put a row the model left out back in the table
+          pl.rows.push({...n.row, standard: 'other'}); pl.rows.sort((a, b) => (a.line || 1e9) - (b.line || 1e9));
+          pl.notes = pl.notes.filter(x => x !== n); renderPl();
+        }}, 'Add back')] : []))))] : []));
+  const nf = pl.rows.filter(r => r.flags.length).length;
+  $('plsum').textContent = `${pl.rows.length} items read · ${nf} flagged · ${pl.notes.length} notes`;
+  $('summary').textContent = `· ${pl.rows.length} items`;
+}
+$('plFlagged').onchange = () => pl && renderPl();
+$('plcsv').onclick = async () => {
+  if (!pl) return;
+  const r = await fetch('/pricelist/csv', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({rows: pl.rows})});
+  el('a', {href: URL.createObjectURL(await r.blob()), download: (pl.filename || 'price-list').replace(/\.[^.]+$/, '') + '.prices.csv'}).click();
+};
+async function runPrice() {
+  if (!files.length) { $('pl').replaceChildren(el('div', {className: 'msg'}, 'Pick a price list first.')); return; }
+  plStd = await (await fetch('/pricelist/standard')).json();
+  const fd = new FormData(); fd.append('file', files[0]);
+  $('go').disabled = true; $('file').disabled = true; $('mode').disabled = true;
+  banner('', ''); $('pl').replaceChildren(el('div', {className: 'msg'}, 'Reading the price list… (a few minutes)'));
+  const t0 = Date.now(); let phase = 'Uploading';
+  const tick = setInterval(() => $('status').textContent = `${phase}… ${Math.round((Date.now() - t0) / 1000)}s`, 500);
+  try {
+    const r = await fetch('/pricelist', {method: 'POST', body: fd});
+    const start = await r.json();
+    if (!r.ok) throw new Error(start.detail || 'Upload failed');
+    for (;;) {
+      await new Promise(res => setTimeout(res, 2000));
+      const job = await (await fetch('/jobs/' + start.job_id)).json();
+      phase = job.phase || phase;
+      if (job.status === 'running') continue;
+      if (job.status === 'error') { banner('err', 'Error: ' + job.message); $('pl').replaceChildren(); break; }
+      pl = {filename: job.filename, rows: job.rows, notes: job.notes};
+      renderPl();
+      break;
+    }
+  } catch (e) { banner('err', 'Error: ' + e.message); $('pl').replaceChildren(); }
   finally {
     clearInterval(tick); $('status').textContent = `Done in ${Math.round((Date.now() - t0) / 1000)}s`;
     $('go').disabled = false; $('file').disabled = false; $('mode').disabled = false;

@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 import httpx
+import pricelist
 import template
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -269,13 +270,13 @@ Reply with JSON: {{"m": [[<id>, "<first 3 words of label>", "<schema name>"], [<
     return p
 
 
-async def call_ollama(model: str, prompt: str, system: str = SYSTEM, num_predict: int = 1200):
+async def call_ollama(model: str, prompt: str, system: str = SYSTEM, num_predict: int = 1200, fmt="json"):
     # Fixed context size keeps Ollama's cached schema prefix valid between requests; only grow for big docs.
     num_ctx = 8192 if len(prompt) < 17000 else 16384
     body = {
         "model": model,
         "stream": False,
-        "format": "json",
+        "format": fmt,  # "json", or a JSON schema the output is constrained to
         # num_predict bounds runaway generation on boilerplate-heavy documents.
         "keep_alive": "30m",
         "options": {"temperature": 0, "num_ctx": num_ctx, "num_predict": num_predict, "repeat_penalty": 1.1},
@@ -884,6 +885,91 @@ async def assemble_template(jid: str, body: dict):
     schema = template.load_schema(FIELDS)
     mapping, notes = template.build_field_mapping(job["_fields"], matches, schema)
     return {"fieldMapping": mapping, "notes": notes}
+
+
+async def call_extractor(model, template_, instructions, text=None, images=None):
+    """NuExtract-style extraction: the template and instructions go in their own message roles, the document
+    (text, or page images) in the user message. Returns parsed JSON or None."""
+    user = {"role": "user", "content": text or ""}
+    if images:
+        user["images"] = images
+    body = {"model": model, "stream": False, "think": False, "keep_alive": "30m",
+            "options": {"temperature": 0, "num_ctx": 32768, "num_predict": 8000},
+            "messages": [{"role": "template", "content": json.dumps(template_, indent=1)},
+                         {"role": "instructions", "content": instructions}, user]}
+    async with httpx.AsyncClient(timeout=httpx.Timeout(1800.0)) as client:
+        try:
+            r = await client.post(f"{OLLAMA}/api/chat", json=body)
+        except httpx.ConnectError:
+            raise HTTPException(503, "Cannot reach Ollama. Run `ollama serve`.")
+    if r.status_code != 200:
+        raise HTTPException(502, f"Ollama error: {r.text[:300]}")
+    return parse_json(r.json()["message"]["content"])
+
+
+async def run_pricelist_job(job, text, images, page_texts, model):
+    try:
+        async with model_lock:
+            async def extract(template_, instructions, text=None, images=None):
+                return await call_extractor(model, template_, instructions, text=text, images=images)
+
+            rows, notes = await pricelist.read_price_list(extract, text=text, images=images, page_texts=page_texts,
+                                                          progress=lambda m: job.update(phase=m))
+        job["rows"], job["notes"], job["status"] = rows, notes, "done"
+    except HTTPException as e:
+        job["status"], job["message"] = "error", e.detail
+    except Exception as e:  # surface the failure on the page instead of hanging the poll loop
+        job["status"], job["message"] = "error", f"Unexpected error: {type(e).__name__}: {e}"
+
+
+@app.post("/pricelist")
+async def read_pricelist(file: UploadFile = File(...)):
+    """A funeral home's General Price List (PDF or Word) -> rows matched to standard items, for review.
+    PDF pages go to the document model as images; the PDF's own text (if any) is used to check its answers."""
+    data = await file.read()
+    if len(data) > MAX_UPLOAD:
+        raise HTTPException(413, "File too large (10 MB max).")
+    name = (file.filename or "").lower()
+    model = pricelist.MODEL
+    if model not in (await models())["models"]:
+        raise HTTPException(503, f"Model {model} is not installed in Ollama. Run `ollama pull {model}`.")
+    images = page_texts = None
+    if name.endswith(".pdf"):
+        try:
+            images = await asyncio.to_thread(pricelist.pdf_page_images, data)
+            page_texts = await asyncio.to_thread(pricelist.pdf_page_texts, data)
+            text = "\n\n".join(page_texts)
+        except Exception:
+            raise HTTPException(422, "Could not read this PDF.")
+        if not images:
+            raise HTTPException(422, "This PDF has no pages.")
+    elif name.endswith(".docx"):
+        text = docx_text(data)[0]
+        if not text.strip():
+            raise HTTPException(422, "No text could be read from this file.")
+    else:
+        raise HTTPException(415, "Upload the price list as a .pdf or .docx file.")
+    jid = secrets.token_urlsafe(12)
+    job = {"status": "running", "phase": "Queued", "kind": "pricelist", "filename": file.filename}
+    JOBS[jid] = job
+    for old in list(JOBS)[:-20]:
+        JOBS.pop(old, None)
+    task = asyncio.create_task(run_pricelist_job(job, text, images, page_texts, model))
+    _tasks.add(task)
+    task.add_done_callback(_tasks.discard)
+    return {"job_id": jid}
+
+
+@app.get("/pricelist/standard")
+async def pricelist_standard():
+    return pricelist.standard_list()
+
+
+@app.post("/pricelist/csv")
+async def pricelist_csv(body: dict):
+    """Rows as edited on the page -> CSV."""
+    rows = [r for r in (body.get("rows") or []) if isinstance(r, dict)]
+    return Response(pricelist.to_csv(rows), media_type="text/csv")
 
 
 @app.get("/jobs/{jid}")

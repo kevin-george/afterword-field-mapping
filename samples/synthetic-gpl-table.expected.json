@@ -1,0 +1,214 @@
+{
+ "note": "Hand-written answers for synthetic-gpl-table.docx (invented home, made-up prices, table layout). Lists = any of these is right.",
+ "items": [
+  {
+   "name": "Funeral director & staff services",
+   "standard": "basic_services",
+   "price_type": "amount",
+   "price": 2450,
+   "price_max": null
+  },
+  {
+   "name": "Embalming",
+   "standard": "embalming",
+   "price_type": "amount",
+   "price": 925,
+   "price_max": null
+  },
+  {
+   "name": "Bathing, dressing & placing in casket",
+   "standard": [
+    "dressing_casketing",
+    "topical_disinfection"
+   ],
+   "price_type": "amount",
+   "price": 325,
+   "price_max": null
+  },
+  {
+   "name": "Hair styling and cosmetics",
+   "standard": "cosmetology",
+   "price_type": "amount",
+   "price": 200,
+   "price_max": null
+  },
+  {
+   "name": "Sheltering of remains",
+   "standard": "refrigeration",
+   "price_type": "amount",
+   "price": 75,
+   "price_max": null
+  },
+  {
+   "name": "Evening visitation in our chapel",
+   "standard": "facilities_viewing",
+   "price_type": "amount",
+   "price": 650,
+   "price_max": null
+  },
+  {
+   "name": "Chapel funeral service",
+   "standard": "facilities_funeral",
+   "price_type": "amount",
+   "price": 850,
+   "price_max": null
+  },
+  {
+   "name": "Service at a church or other location",
+   "standard": "facilities_funeral",
+   "price_type": "amount",
+   "price": 700,
+   "price_max": null
+  },
+  {
+   "name": "Memorial gathering",
+   "standard": "facilities_memorial",
+   "price_type": "amount",
+   "price": 700,
+   "price_max": null
+  },
+  {
+   "name": "Committal service at the cemetery",
+   "standard": "graveside",
+   "price_type": "amount",
+   "price": 450,
+   "price_max": null
+  },
+  {
+   "name": "First call: bringing the deceased into our care",
+   "standard": "transfer",
+   "price_type": "amount",
+   "price": 475,
+   "price_max": null
+  },
+  {
+   "name": "Additional miles",
+   "standard": "mileage",
+   "price_type": "amount",
+   "price": 4,
+   "price_max": null
+  },
+  {
+   "name": "Funeral coach",
+   "standard": "hearse",
+   "price_type": "amount",
+   "price": 495,
+   "price_max": null
+  },
+  {
+   "name": "Family limousine",
+   "standard": "limousine",
+   "price_type": "amount",
+   "price": 395,
+   "price_max": null
+  },
+  {
+   "name": "Lead car",
+   "standard": [
+    "service_vehicle",
+    "passenger_car"
+   ],
+   "price_type": "na",
+   "price": null,
+   "price_max": null
+  },
+  {
+   "name": "Shipping remains to another funeral home",
+   "standard": "forwarding",
+   "price_type": "amount",
+   "price": 2995,
+   "price_max": null
+  },
+  {
+   "name": "Accepting remains from another funeral home",
+   "standard": "receiving",
+   "price_type": "amount",
+   "price": 1850,
+   "price_max": null
+  },
+  {
+   "name": "Cremation without ceremony, family supplies container",
+   "standard": "direct_cremation",
+   "price_type": "amount",
+   "price": 1795,
+   "price_max": null
+  },
+  {
+   "name": "Cremation without ceremony, with cardboard container",
+   "standard": "direct_cremation",
+   "price_type": "amount",
+   "price": 1895,
+   "price_max": null
+  },
+  {
+   "name": "Burial without ceremony, family supplies casket",
+   "standard": "immediate_burial",
+   "price_type": "amount",
+   "price": 2250,
+   "price_max": null
+  },
+  {
+   "name": "Burial without ceremony, with our minimum casket",
+   "standard": "immediate_burial",
+   "price_type": "amount",
+   "price": 3400,
+   "price_max": null
+  },
+  {
+   "name": "Caskets",
+   "standard": "casket_range",
+   "price_type": "range",
+   "price": 1100,
+   "price_max": 11900
+  },
+  {
+   "name": "Burial vaults and grave liners",
+   "standard": "outer_container_range",
+   "price_type": "range",
+   "price": 1050,
+   "price_max": 7500
+  },
+  {
+   "name": "Urns and keepsakes",
+   "standard": "urn_range",
+   "price_type": "range",
+   "price": 95,
+   "price_max": 1250
+  },
+  {
+   "name": "Guest book",
+   "standard": "printed_items",
+   "price_type": "included",
+   "price": null,
+   "price_max": null
+  },
+  {
+   "name": "Memorial cards",
+   "standard": "printed_items",
+   "price_type": "amount",
+   "price": 135,
+   "price_max": null
+  },
+  {
+   "name": "Death certificate copies",
+   "standard": "cash_advance",
+   "price_type": "amount",
+   "price": 20,
+   "price_max": null
+  },
+  {
+   "name": "Clergy or officiant",
+   "standard": "cash_advance",
+   "price_type": "ask",
+   "price": null,
+   "price_max": null
+  },
+  {
+   "name": "Cemetery charges",
+   "standard": "cash_advance",
+   "price_type": "ask",
+   "price": null,
+   "price_max": null
+  }
+ ]
+}

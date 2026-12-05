@@ -1,0 +1,327 @@
+{
+ "note": "Hand-written answers for synthetic-gpl.pdf (invented home, made-up prices).",
+ "items": [
+  {
+   "name": "Basic Services of Funeral Director and Staff",
+   "standard": "basic_services",
+   "price_type": "amount",
+   "price": 2195,
+   "price_max": null
+  },
+  {
+   "name": "Embalming",
+   "standard": "embalming",
+   "price_type": "amount",
+   "price": 895,
+   "price_max": null
+  },
+  {
+   "name": "Autopsy / organ donor care",
+   "standard": "autopsy_care",
+   "price_type": "amount",
+   "price": 250,
+   "price_max": null
+  },
+  {
+   "name": "Dressing and Casketing",
+   "standard": "dressing_casketing",
+   "price_type": "amount",
+   "price": 295,
+   "price_max": null
+  },
+  {
+   "name": "Cosmetology and Hairdressing",
+   "standard": "cosmetology",
+   "price_type": "amount",
+   "price": 175,
+   "price_max": null
+  },
+  {
+   "name": "Restoration",
+   "standard": "restoration",
+   "price_type": "amount",
+   "price": 150,
+   "price_max": null
+  },
+  {
+   "name": "Refrigeration",
+   "standard": "refrigeration",
+   "price_type": "amount",
+   "price": 95,
+   "price_max": null
+  },
+  {
+   "name": "Ritual Washing (Tahara)",
+   "standard": "tahara",
+   "price_type": "amount",
+   "price": 550,
+   "price_max": null
+  },
+  {
+   "name": "Private Family Identification Viewing",
+   "standard": "identification_viewing",
+   "price_type": "amount",
+   "price": 225,
+   "price_max": null
+  },
+  {
+   "name": "Visitation",
+   "standard": "facilities_viewing",
+   "price_type": "amount",
+   "price": 595,
+   "price_max": null
+  },
+  {
+   "name": "Funeral Ceremony at Funeral Home",
+   "standard": "facilities_funeral",
+   "price_type": "amount",
+   "price": 795,
+   "price_max": null
+  },
+  {
+   "name": "Funeral Ceremony at Church or Other Facility",
+   "standard": "facilities_funeral",
+   "price_type": "amount",
+   "price": 695,
+   "price_max": null
+  },
+  {
+   "name": "Memorial Service at Funeral Home",
+   "standard": "facilities_memorial",
+   "price_type": "amount",
+   "price": 650,
+   "price_max": null
+  },
+  {
+   "name": "Graveside Service",
+   "standard": "graveside",
+   "price_type": "amount",
+   "price": 495,
+   "price_max": null
+  },
+  {
+   "name": "Weekend or Holiday Services",
+   "standard": "after_hours",
+   "price_type": "amount",
+   "price": 400,
+   "price_max": null
+  },
+  {
+   "name": "Transfer of Remains to Funeral Home",
+   "standard": "transfer",
+   "price_type": "amount",
+   "price": 425,
+   "price_max": null
+  },
+  {
+   "name": "Mileage beyond 25 miles",
+   "standard": "mileage",
+   "price_type": "amount",
+   "price": 3.5,
+   "price_max": null
+  },
+  {
+   "name": "Hearse",
+   "standard": "hearse",
+   "price_type": "amount",
+   "price": 450,
+   "price_max": null
+  },
+  {
+   "name": "Limousine",
+   "standard": "limousine",
+   "price_type": "amount",
+   "price": 350,
+   "price_max": null
+  },
+  {
+   "name": "Flower Vehicle",
+   "standard": "flower_vehicle",
+   "price_type": "na",
+   "price": null,
+   "price_max": null
+  },
+  {
+   "name": "Service / Utility Vehicle",
+   "standard": "service_vehicle",
+   "price_type": "amount",
+   "price": 195,
+   "price_max": null
+  },
+  {
+   "name": "Forwarding of Remains to Another Funeral Home",
+   "standard": "forwarding",
+   "price_type": "amount",
+   "price": 2850,
+   "price_max": null
+  },
+  {
+   "name": "Receiving Remains from Another Funeral Home",
+   "standard": "receiving",
+   "price_type": "amount",
+   "price": 1950,
+   "price_max": null
+  },
+  {
+   "name": "Direct Cremation",
+   "standard": "direct_cremation",
+   "price_type": "range",
+   "price": 1895,
+   "price_max": 2995
+  },
+  {
+   "name": "Direct cremation with container provided by purchaser",
+   "standard": "direct_cremation",
+   "price_type": "amount",
+   "price": 1895,
+   "price_max": null
+  },
+  {
+   "name": "Direct cremation with alternative container",
+   "standard": "direct_cremation",
+   "price_type": "amount",
+   "price": 2045,
+   "price_max": null
+  },
+  {
+   "name": "Direct cremation with unfinished wood box",
+   "standard": "direct_cremation",
+   "price_type": "amount",
+   "price": 2995,
+   "price_max": null
+  },
+  {
+   "name": "Immediate Burial",
+   "standard": "immediate_burial",
+   "price_type": "range",
+   "price": 2150,
+   "price_max": 4800
+  },
+  {
+   "name": "Immediate burial with casket provided by purchaser",
+   "standard": "immediate_burial",
+   "price_type": "amount",
+   "price": 2150,
+   "price_max": null
+  },
+  {
+   "name": "Immediate burial with cloth-covered casket",
+   "standard": "immediate_burial",
+   "price_type": "amount",
+   "price": 4800,
+   "price_max": null
+  },
+  {
+   "name": "Caskets",
+   "standard": "casket_range",
+   "price_type": "range",
+   "price": 995,
+   "price_max": 14500
+  },
+  {
+   "name": "Outer Burial Containers",
+   "standard": "outer_container_range",
+   "price_type": "range",
+   "price": 1195,
+   "price_max": 9800
+  },
+  {
+   "name": "Cremation Urns",
+   "standard": "urn_range",
+   "price_type": "range",
+   "price": 125,
+   "price_max": 1600
+  },
+  {
+   "name": "Alternative Container (fiberboard)",
+   "standard": "alternative_container",
+   "price_type": "amount",
+   "price": 150,
+   "price_max": null
+  },
+  {
+   "name": "Memorial Register Book",
+   "standard": "printed_items",
+   "price_type": "amount",
+   "price": 65,
+   "price_max": null
+  },
+  {
+   "name": "Memorial Folders",
+   "standard": "printed_items",
+   "price_type": "amount",
+   "price": 125,
+   "price_max": null
+  },
+  {
+   "name": "Acknowledgement Cards",
+   "standard": "printed_items",
+   "price_type": "amount",
+   "price": 40,
+   "price_max": null
+  },
+  {
+   "name": "Burial Shroud",
+   "standard": "other_merchandise",
+   "price_type": "from",
+   "price": 275,
+   "price_max": null
+  },
+  {
+   "name": "Crematory Fee",
+   "standard": "cremation_fee",
+   "price_type": "amount",
+   "price": 395,
+   "price_max": null
+  },
+  {
+   "name": "Traditional Funeral Package",
+   "standard": "package",
+   "price_type": "amount",
+   "price": 7450,
+   "price_max": null
+  },
+  {
+   "name": "Memorial Service Package with Cremation",
+   "standard": "package",
+   "price_type": "amount",
+   "price": 4250,
+   "price_max": null
+  },
+  {
+   "name": "Certified Death Certificates",
+   "standard": "cash_advance",
+   "price_type": "amount",
+   "price": 15,
+   "price_max": null
+  },
+  {
+   "name": "Burial / Cremation Permit",
+   "standard": "cash_advance",
+   "price_type": "amount",
+   "price": 20,
+   "price_max": null
+  },
+  {
+   "name": "Clergy Honorarium",
+   "standard": "cash_advance",
+   "price_type": "ask",
+   "price": null,
+   "price_max": null
+  },
+  {
+   "name": "Newspaper Obituary",
+   "standard": "cash_advance",
+   "price_type": "ask",
+   "price": null,
+   "price_max": null
+  },
+  {
+   "name": "Cemetery Opening and Closing",
+   "standard": "cash_advance",
+   "price_type": "ask",
+   "price": null,
+   "price_max": null
+  }
+ ]
+}
