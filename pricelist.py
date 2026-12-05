@@ -170,6 +170,8 @@ def check_row(it, lines, at):
         if written and _compact(written) not in _compact(near):
             flags.append(f"Price '{written}' not found next to the item in the document text")
     values = [v for v in (it["price"], it["price_max"]) if v is not None]
+    if t in ("included", "na", "ask"):
+        values = [v for v in values if v]  # a 0 on a no-charge or not-offered line is not an amount
     if any(not amount_in(v, it["price_text"]) for v in values):
         flags.append(f"Amount differs from the price as written ('{it['price_text']}')")
     if (t in ("amount", "from") and it["price"] is None) or (t == "range" and None in (it["price"], it["price_max"])):
@@ -216,52 +218,79 @@ def _text_parts(text):
     return parts
 
 
-async def read_price_list(extract, text="", images=None, page_texts=None, progress=None):
+async def read_price_list(extract, text="", images=None, page_texts=None, progress=None, pages_total=None):
     """A price list -> (rows, notes).
     images: page images (base64 PNG) of a PDF, one per page; page_texts: each page's own text ("" for a scan).
     The model reads one page per call, given both the image and the page's text, so it sees the layout and has
     the exact characters to copy. text: the whole document's text, used to check the answers (and the only input
-    for a Word file). extract(template, instructions, text=None, images=None) -> parsed JSON or None."""
-    lines = [ln for ln in text.split("\n") if ln.strip()]
+    for a Word file). pages_total: pages in the PDF, when only the first len(images) were turned into images.
+    extract(template, instructions, text=None, images=None) -> parsed JSON or None."""
+    notes = []
     if images:
         texts = list(page_texts or []) + [""] * len(images)
         calls = [{"images": [img], "text": texts[i]} for i, img in enumerate(images)]
+        # Each page's lines, so an item is looked up on the page it was read from.
+        pages = [[ln for ln in texts[i].split("\n") if ln.strip()] for i in range(len(images))]
         what = "page"
+        if pages_total and pages_total > len(images):
+            notes.append({"kind": "unread", "item": f"Pages {len(images) + 1}-{pages_total}", "note": f"Only the first "
+                          f"{len(images)} pages were read. Items on later pages are not in the table."})
     else:
         calls = [{"text": t} for t in _text_parts(text)]
+        pages = [[ln for ln in text.split("\n") if ln.strip()]] * len(calls)
         what = "part"
     items = []
     for k, call in enumerate(calls, 1):
         if progress:
-            progress(f"Reading the price list, {what} {k} of {len(calls)}" if len(calls) > 1 else "Reading the price list")
+            progress(f"Reading the price list, {what} {k} of {len(calls)}" if len(calls) > 1 else "Reading the price list",
+                     (k - 1) / len(calls))
         result = await extract(TEMPLATE, INSTRUCTIONS, **call)
-        items += [_item(r) for r in _answers(result)]
+        got = [_item(r) for r in _answers(result)]
+        where = f"{what.capitalize()} {k}" if len(calls) > 1 else "The document"
+        if result is None:
+            notes.append({"kind": "unread", "item": where, "note": "The model's reply could not be read, so nothing "
+                          "from it is in the table. Run it again or enter its items by hand."})
+        elif isinstance(result, dict) and result.get("truncated"):
+            last = next((g["name"] for g in reversed(got) if g["name"]), "")
+            notes.append({"kind": "unread", "item": where, "note": "The model's reply was cut off: items after "
+                          f"'{last}' may be missing." if last else "The model's reply was cut off: items may be missing."})
+        for g in got:
+            g["page"] = k if images else ""
+            g["_lines"] = pages[k - 1]
+        items += got
     items = [it for it in items if it["name"] or it["price_text"]]
 
-    rows, left, section, cursor = [], [], "", 0
+    rows, left, section, cursor, cur_lines = [], [], "", 0, None
     for it in items:
+        lines = it.pop("_lines")
+        if lines is not cur_lines:
+            cur_lines, cursor = lines, 0
         section = it["section"] or section
         it["section"] = section
         at = find_line(lines, it["name"], cursor) if lines else None
         if at is not None:
             cursor = at
         row = check_row(it, lines, at)
+        if not lines and text.strip():
+            row["flags"].insert(0, "This page has no text layer (a scan): name and price not checked, compare with the page")
         if it["kind"] == "detail_without_own_price" and (it["price"] is not None or it["standard"] != "other"):
             # The model's own answers disagree: a "detail" with its own amount, or matched to a standard item.
             row["flags"].append("Read as a detail of the item above, but it has its own price or standard item: "
                                 "check it is a separate item")
             rows.append(row)
-        elif it["kind"] == "item":
-            rows.append(row)
-        else:
-            what = "a total or balance" if it["kind"] == "total_or_balance" else "a detail of another item"
+        elif it["kind"] in ("total_or_balance", "detail_without_own_price"):
+            what_ = "a total or balance" if it["kind"] == "total_or_balance" else "a detail of another item"
             where = f"Line {row['line']} ('{row['source']}')" if row["line"] else f"'{it['name']}'"
             left.append({"kind": "left_out", "item": it["name"], "row": row,
-                         "note": f"{where} was read as {what}, not a charge. Add it back if it is one."})
+                         "note": f"{where} was read as {what_}, not a charge. Add it back if it is one."})
+        else:  # an item, or an answer outside the choices: keep it rather than drop it
+            rows.append(row)
+    if progress:
+        progress("Checking the prices against the document", 0.99)
     for k, r in enumerate(rows, 1):
         r["order"] = k
-    notes = review(rows) + left
-    if not lines:
+    notes += review(rows) + left
+    if not text.strip():
         notes.insert(0, {"kind": "unchecked", "item": "Whole document", "note": "This file has no text layer (a "
                          "scan), so names and prices could not be checked against it. Compare with the pages."})
     return rows, notes
@@ -331,8 +360,11 @@ def pdf_page_texts(data):
     return [p.strip() for p in pages]
 
 
-def pdf_page_images(data, dpi=110, limit=20):
-    """The pages of a PDF as PNG images (base64), for the model to read."""
+PAGE_LIMIT = 20
+
+
+def pdf_page_images(data, dpi=110, limit=PAGE_LIMIT):
+    """The first `limit` pages of a PDF as PNG images (base64), for the model to read."""
     import base64
     import pdfplumber
 
@@ -347,7 +379,8 @@ def pdf_page_images(data, dpi=110, limit=20):
 
 # ---------- export ----------
 
-EXPORT_COLUMNS = ["order", "section", "name", "price_type", "price", "price_max", "unit", "standard_item", "standard_item_label", "source_line"]
+EXPORT_COLUMNS = ["order", "section", "name", "price_type", "price", "price_max", "unit", "standard_item", "standard_item_label",
+                  "source_page", "source_line"]
 
 
 def export_rows(rows):
@@ -358,7 +391,8 @@ def export_rows(rows):
         out.append({"order": k, "section": r.get("section", ""), "name": r.get("name", ""),
                     "price_type": r.get("type") if r.get("type") in PRICE_TYPES else "",
                     "price": _num(r.get("price")), "price_max": _num(r.get("price_max")), "unit": r.get("unit", ""),
-                    "standard_item": sid, "standard_item_label": BY_ID[sid][1], "source_line": r.get("line", "")})
+                    "standard_item": sid, "standard_item_label": BY_ID[sid][1], "source_page": r.get("page", ""),
+                    "source_line": r.get("line", "")})
     return out
 
 

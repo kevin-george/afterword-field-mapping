@@ -4,7 +4,6 @@ import base64
 import io
 import json
 import os
-import re
 import secrets
 import time
 from pathlib import Path
@@ -152,7 +151,9 @@ def _runs_text(el):
     return "".join(out).strip()
 
 
-def docx_text(data: bytes):
+def docx_text(data: bytes, keep_repeats=False):
+    """Text of a Word file; a table row becomes its cells joined by ' | '. A cell repeating the one before it in a
+    row is dropped unless keep_repeats (a price list can print the same price in two columns)."""
     from docx import Document
 
     doc = Document(io.BytesIO(data))
@@ -169,7 +170,7 @@ def docx_text(data: bytes):
                     cells = []
                     for tc in tr.findall(_W + "tc"):
                         t = " ".join(x for x in (_runs_text(p) for p in tc.iter(_W + "p")) if x)
-                        if t and t not in cells:
+                        if t and (keep_repeats or t not in cells):
                             cells.append(t)
                     if cells:
                         parts.append(" | ".join(cells))
@@ -241,6 +242,8 @@ def build_form_prompt(items, strict: bool = False):
     for i in items:
         shown = repr(i["value"][:80]) if i["value"] else "(blank)"
         opts = f" | options: {' / '.join(i['options'])}" if i["kind"] in ("radio", "choice") and i["options"] else ""
+        if i.get("stored") and [norm(x) for x in i["stored"]] != [norm(x) for x in i["options"]]:
+            opts += f" (stored as: {' / '.join(i['stored'])})"  # the PDF's own option values, when they differ
         # A bare "State:" or "County:" is ambiguous: tell the model which label came just before it.
         short = len((i["label"] or "").split()) <= 2 and not i["label"].startswith("(")
         near = f" | follows: {prev[:50]}" if short and prev else ""
@@ -293,19 +296,23 @@ async def call_ollama(model: str, prompt: str, system: str = SYSTEM, num_predict
 
 
 def parse_json(raw: str):
-    """Parse model output; if it was cut off mid-list, keep the complete mappings."""
+    """Parse model output; if it was cut off mid-list, keep the complete entries: rows of a list of lists
+    ({"m": [[...], ...]}) or objects of a list of objects ({"items": [{...}, ...]})."""
     try:
         return json.loads(raw)
     except json.JSONDecodeError:
         pass
-    cut = raw.rfind("],")
-    while cut > 0:
-        try:
-            out = json.loads(raw[: cut + 1] + "]}")  # keep everything up to the last complete string
-            out["truncated"] = True
-            return out
-        except json.JSONDecodeError:
-            cut = raw.rfind("],", 0, cut)
+    for end in ("],", "},"):
+        cut = raw.rfind(end)
+        while cut > 0:
+            try:
+                out = json.loads(raw[: cut + 1] + "]}")  # keep everything up to the last complete entry
+                if isinstance(out, dict):
+                    out["truncated"] = True
+                    return out
+            except json.JSONDecodeError:
+                pass
+            cut = raw.rfind(end, 0, cut)
     return None
 
 
@@ -332,7 +339,7 @@ async def template_schema():
 
     def label(s):
         lab = s["label"]
-        if re.fullmatch(r"New Field \d+", lab or "") and s.get("aliases"):
+        if (lab or "").startswith("New Field ") and lab[len("New Field "):].isdigit() and s.get("aliases"):
             lab = s["aliases"]  # the export's placeholder label; Afterword's list says what it is
         return lab.split(", ")[0]
 
@@ -341,6 +348,8 @@ async def template_schema():
     first_seen = list(dict.fromkeys(o["group"] for o in out))
     out.sort(key=lambda o: first_seen.index(o["group"]))  # stable: keeps the usual order inside each group
     out += [{"name": s["name"], "label": s["label"].split(", ")[0], "group": "Other Afterword properties"} for s in other]
+    out.append({"name": template.SIGNED_DATE, "label": "Date signed (stamped when the nearest signature is signed)",
+                "group": "Signing"})
     return out
 
 
@@ -356,79 +365,28 @@ async def models():
 
 
 def norm(s: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+    """Lower case, letters and digits only, words separated by one space."""
+    return " ".join("".join(ch if ch.isalnum() else " " for ch in (s or "").lower()).split())
 
 
-US_STATES = {s.lower() for s in (
-    "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK "
-    "OR PA RI SC SD TN TX UT VT VA WA WV WI WY").split()} | {s.lower() for s in (
-    "Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,District of Columbia,Florida,Georgia,"
-    "Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,"
-    "Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,"
-    "North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,"
-    "Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming").split(",")}
+NAME_PARTS = ("First", "Middle", "Last")
+ADDRESS_PARTS = ("Street2", "Street", "City", "State", "Zip")
 
 
-def split_name(value: str):
-    """'Eteri Moshiashvili' -> First/Last; middle names go to Middle. 'Last, First' is handled."""
-    v = value.strip()
-    if "," in v:
-        last, _, first = v.partition(",")
-        v = f"{first.strip()} {last.strip()}"
-    toks = v.split()
-    if not toks:
-        return {}
-    out = {"First": toks[0]}
-    if len(toks) > 1:
-        out["Last"] = toks[-1]
-    if len(toks) > 2:
-        out["Middle"] = " ".join(toks[1:-1])
-    return out
-
-
-def split_address(value: str):
-    """'1402 Avenue K, Apt 1D, Brooklyn, New York, 11230' -> Street / Street2 / City / State / Zip (best effort)."""
-    parts = [p.strip() for p in value.split(",") if p.strip()]
-    out = {}
-    if not parts:
-        return out
-    m = re.search(r"\b(\d{5})(?:-\d{4})?$", parts[-1])
-    if m:
-        out["Zip"] = m.group(0)
-        rest = parts[-1][: m.start()].strip(" ,")
-        if rest:
-            parts[-1] = rest
-        else:
-            parts.pop()
-    if len(parts) >= 2 and parts[-1].lower() in US_STATES:
-        out["State"] = parts.pop()
-    if len(parts) >= 2 and not re.match(r"(?i)^(apt|unit|suite|ste|fl|floor|#)\b", parts[-1]):
-        out["City"] = parts.pop()
-    if parts:
-        out["Street"] = parts[0]
-    if len(parts) > 1:
-        out["Street2"] = ", ".join(parts[1:])
-    return out
-
-
-def field_like(label: str) -> bool:
-    """Form labels are short noun phrases. Legal sentences, list items and 'I/We ...' clauses are not fields."""
-    l = label.strip()
-    return (
-        0 < len(l.split()) <= 12
-        and not l.endswith((";", "."))
-        and not re.match(r"(?i)^(i/we|i am|we are|i |we )", l)
-    )
+def part_of(field: str, extra=()):
+    """A schema property that is one part of a person's name or a place's address -> (kind, stem, part):
+    'main_nameFirst' -> ('name', 'main_name', 'First'). None for any other property."""
+    for kind, parts in (("name", NAME_PARTS), ("address", ADDRESS_PARTS + tuple(extra))):
+        for p in parts:
+            if field.lower().endswith(p.lower()) and field[:-len(p)].lower().endswith(kind):
+                return kind, field[:-len(p)], field[-len(p):]
+    return None
 
 
 def _family(field: str, kind: str):
-    m = re.match(rf"^(.*?){kind}(First|Middle|Last|Street2|Street|City|State|Zip|County)$", field, re.I)
-    return m.group(1).lower() if m else None
-
-
-def _suffix(field: str):
-    m = re.search(r"(First|Middle|Last|Street2|Street|City|State|Zip)$", field)
-    return m.group(1) if m else None
+    """The person or place a name/address part belongs to ('main_' for main_nameFirst), or None."""
+    got = part_of(field, extra=("County",))
+    return got[1][:-len(kind)].lower() if got and got[0] == kind else None
 
 
 def keep_family(fields):
@@ -443,14 +401,14 @@ def keep_family(fields):
 def clean_value(v: str) -> str:
     """A blank printed as '_____' or '( )' is not a value."""
     v = (v or "").strip()
-    return v if re.search(r"[A-Za-z0-9]", v) else ""
+    return v if any(ch.isalnum() for ch in v) else ""
 
 
 def clean_mappings(triples):
     """Text path: drop non-field text, merge duplicate labels, one field per label (name/address parts excepted)."""
     groups = {}
     for label, field, value in triples:
-        if field_like(label):
+        if label.strip():
             g = groups.setdefault(norm(label), {"label": label.strip(), "fields": [], "values": {}})
             g["fields"].append(field)
             g["values"].setdefault(field, clean_value(value))
@@ -499,52 +457,122 @@ def mappings_from_items(items, triples):
     return out
 
 
-def expand_blanks(mappings):
-    """A single 'Name of Deceased' / 'Last Known Address' item covers several schema fields. Split its value into
-    first/middle/last or street/apt/city/state/zip. Parts we add ourselves are marked inferred=True. With no value
-    (a blank form) the extra fields are added empty."""
+SPLIT_SYSTEM = "You split values copied from forms into their parts. Respond with JSON only."
+
+
+def split_prompt(boxes, strict=False):
+    lines = [f"{n} | {kind} | label: {label[:70]} | value: {value!r}" for n, (kind, label, value) in enumerate(boxes, 1)]
+    p = f"""Each line is one box of a funeral-home form (number | name or address | printed label | value written in it).
+
+{chr(10).join(lines)}
+
+TASK: Say which parts each box holds, going by its label and value.
+- name parts: first, middle, last. A box labelled only "Name" or "Name of ..." holds the whole name; a box labelled
+  "First Name" holds only the first name. "Last, First" order is common.
+- address parts: street, street2 (apartment, unit, suite, floor), city, state, zip. A box labelled "Address" or
+  "Residence" may hold the whole address or only the street.
+Copy each part exactly as written in the value; never add, fix or expand anything. Use "" for a part the box holds
+that is left blank (a blank form). Leave out parts the box does not hold.
+
+Reply with JSON: {{"boxes": {{"<number>": {{"<part>": "<text>", ...}}, ...}}}}
+"""
+    if strict:
+        p += "\n\nIMPORTANT: your previous reply was not valid JSON. Return valid JSON only, nothing else."
+    return p
+
+
+async def expand_blanks(model, mappings):
+    """A single 'Name of Deceased' / 'Last Known Address' box covers several schema fields. The model says which
+    parts the box holds and splits its value into first/middle/last or street/apt/city/state/zip; each part must be
+    printed in the value. Parts added for fields the mapping did not have are marked inferred=True."""
     known = {f["name"] for f in FIELDS}
     have = {m["matched_schema_field"] for m in mappings}
-    added = []
+    groups = {}  # one box (form item, or label) and one person/place -> its mappings
     for m in mappings:
-        if not m.get("matched_schema_field") or (m.get("split") and "item_value" not in m):
+        field = m.get("matched_schema_field")
+        got = part_of(field) if field else None
+        if not got or (m.get("split") and "item_value" not in m):
+            continue  # not a name/address part, or a text-path answer the model already split
+        kind, stem, _p = got
+        siblings = [stem + p for p in (NAME_PARTS if kind == "name" else ADDRESS_PARTS) if stem + p in known]
+        if len(siblings) < 2:
             continue
-        field, words = m["matched_schema_field"], set(norm(m["document_field_text"]).split())
-        value = m.get("item_value", m.get("value")) or ""  # splitting is deterministic: models mis-assign name parts
-        if _family(field, "name") is not None and "name" in words and not words & {"first", "last", "middle", "maiden", "nickname"} \
-                and _suffix(field) in ("First", "Middle", "Last"):
-            parts = split_name(value) if value else {}
-            order, pattern, trust_model = ("First", "Middle", "Last"), r"(First|Middle|Last)$", False
-        elif _family(field, "address") is not None and "address" in words \
-                and not words & {"street", "city", "state", "zip", "county", "apt"} and _suffix(field) is not None:
-            parts = split_address(value) if value else {}
-            order, pattern, trust_model = ("Street", "Street2", "City", "State", "Zip"), r"(Street2|Street|City|State|Zip)$", True
-        else:
+        key = (m.get("item", m["document_field_text"]), stem)
+        groups.setdefault(key, {"kind": kind, "stem": stem, "label": m["document_field_text"],
+                                "value": m.get("item_value", m.get("value")) or "", "ms": []})["ms"].append(m)
+    if not groups:
+        return mappings
+    gs = list(groups.values())
+    result, _raw = await _ask(model, lambda strict=False: split_prompt([(g["kind"], g["label"], g["value"]) for g in gs], strict),
+                              system=SPLIT_SYSTEM)
+    answers = (result or {}).get("boxes") if isinstance(result, dict) else None
+    answers = answers if isinstance(answers, dict) else {}
+    added = []
+    for n, g in enumerate(gs, 1):
+        ans = answers.get(str(n))
+        if not isinstance(ans, dict):
             continue
-        if value and parts:
-            m["value"] = parts.get(_suffix(field)) or (m["value"] if m.get("split") and trust_model else "")  # only its own part
-        for suf in order:
-            cand = re.sub(pattern, suf, field)
-            if cand in known and cand not in have and re.search(pattern, field) and (parts.get(suf) or not value and suf != "Street2"):
+        parts = {}
+        order = NAME_PARTS if g["kind"] == "name" else ADDRESS_PARTS
+        for p in order:
+            v = ans.get(p.lower())
+            if isinstance(v, str):
+                parts[p] = v.strip()
+        if not parts:
+            continue
+        for m in g["ms"]:
+            own = part_of(m["matched_schema_field"])[2]
+            if own in parts:
+                m["value"] = parts[own]
+            elif g["value"] and not m.get("split"):
+                m["value"] = ""  # the model says this box does not hold the part the field wants
+            if m["value"] and g["value"] and norm(m["value"]) not in norm(g["value"]):
+                m["in_document"] = False  # a part that is not in the box's value is invented
+        for p in order:
+            cand = g["stem"] + p
+            if p in parts and cand in known and cand not in have and (parts[p] or not g["value"]):
                 have.add(cand)
-                added.append({**{k: v for k, v in m.items() if k not in ("value", "matched_schema_field", "split", "item_value")},
-                              "matched_schema_field": cand, "value": parts.get(suf, ""), "inferred": True})
+                base = {k: v for k, v in g["ms"][0].items() if k not in ("value", "matched_schema_field", "split", "item_value")}
+                row = {**base, "matched_schema_field": cand, "value": parts[p], "inferred": True}
+                if parts[p] and norm(parts[p]) not in norm(g["value"]):
+                    row["in_document"] = False
+                added.append(row)
     return mappings + added
 
 
-def fill_ticked(mappings, text):
-    """Models often leave a checkbox group's value empty. The ticked option is plain in the text: 'Veteran: [ ] Yes [x] No'."""
+async def fill_ticked(model, mappings, text):
+    """Models often leave a checkbox group's value empty though a box on its line is ticked ('Veteran: [ ] Yes
+    [x] No'). Ask about just those lines; an answer must be printed on its line."""
     lines = text.splitlines()
+    asks = []
     for m in mappings:
         label = norm(m.get("document_field_text", ""))
         if m.get("value") or not label or "item" in m:
             continue
-        for ln in lines:
-            if label in norm(ln) and "[x]" in ln:
-                ticked = [t.strip(" ,;/|") for t in re.findall(r"\[x\]\s*([^\[|]+)", ln)]
-                if ticked and all(ticked):
-                    m["value"] = ", ".join(ticked)
-                    break
+        line = next((ln for ln in lines if label in norm(ln) and "[x]" in ln), None)
+        if line:
+            asks.append((m, line))
+    if not asks:
+        return
+    rows = "\n".join(f"{n} | {m['document_field_text'][:60]} | {line[:300]}" for n, (m, line) in enumerate(asks, 1))
+    make = lambda strict=False: f"""Each row is a field of a form and the line of the form it is on (number | field | line).
+On the line, [x] marks a ticked box and [ ] an empty one; the option's text follows its box.
+
+{rows}
+
+TASK: For each row give the text of the ticked option or options for that field, exactly as printed, or "" if none
+of its boxes is ticked.
+
+Reply with JSON: {{"ticked": {{"<number>": "<option>" or ["<option>", ...], ...}}}}""" + (
+        "\n\nIMPORTANT: your previous reply was not valid JSON. Return valid JSON only, nothing else." if strict else "")
+    result, _raw = await _ask(model, make)
+    got = (result or {}).get("ticked") if isinstance(result, dict) else None
+    for n, (m, line) in enumerate(asks, 1):
+        ans = got.get(str(n)) if isinstance(got, dict) else None
+        opts = [ans] if isinstance(ans, str) else [x for x in ans if isinstance(x, str)] if isinstance(ans, list) else []
+        opts = [o.strip() for o in opts if o.strip()]
+        if opts and all(norm(o) in norm(line) for o in opts):
+            m["value"] = ", ".join(opts)
 
 
 def canonical_choices(mappings):
@@ -556,12 +584,13 @@ def canonical_choices(mappings):
                 m["value"] = c
 
 
-async def _ask(model, make):
-    """One model call -> parsed JSON dict (or None), retrying once with a stricter nudge."""
-    raw = await call_ollama(model, make(), num_predict=2500)
+async def _ask(model, make, system=SYSTEM, fmt="json"):
+    """One model call -> parsed JSON dict (or None), retrying once with a stricter nudge. fmt: "json", or a JSON
+    schema the reply is held to (e.g. each answer one of the listed properties)."""
+    raw = await call_ollama(model, make(), system=system, num_predict=2500, fmt=fmt)
     result = parse_json(raw)
     if result is None:
-        raw = await call_ollama(model, make(True), num_predict=2500)
+        raw = await call_ollama(model, make(True), system=system, num_predict=2500, fmt=fmt)
         result = parse_json(raw)
     return result, raw
 
@@ -608,9 +637,9 @@ async def run_model(model: str, doc: dict, second_pass: bool = False):
                                  "value": it["value"], "kind": it["kind"], "in_document": True})
     else:
         mappings = clean_mappings([(str(r[0]).strip(), str(r[1]).strip(), str(r[2]).strip() if len(r) > 2 and r[2] else "") for r in rows])
-    result["mappings"] = expand_blanks(mappings)
+    result["mappings"] = await expand_blanks(model, mappings)
     if not items:
-        fill_ticked(result["mappings"], doc["text"])
+        await fill_ticked(model, result["mappings"], doc["text"])
     canonical_choices(result["mappings"])
     return result
 
@@ -663,6 +692,20 @@ MAX_FILES = 10
 JOBS = {}
 _tasks = set()
 
+
+def report(job, msg, frac=None):
+    """What the job is doing now, and (when known) how much of it is done, for the page's progress bar."""
+    job["phase"] = msg
+    if frac is not None:
+        job["pct"] = max(job.get("pct", 0), min(100, round(frac * 100)))
+
+
+def waiting(job):
+    """Before taking the model: say so if another upload is using it (jobs run one at a time)."""
+    if model_lock.locked():
+        report(job, "Waiting for another upload to finish (one runs at a time)")
+        job["queued"] = True
+
 # Words that show up as *labels* on blank forms; a "name" made only of these is not a real name.
 LABEL_WORDS = {"name", "first", "last", "middle", "decedent", "deceased", "of", "the", "date", "birth", "dob",
                "legal", "full", "print", "type", "unknown", "none", "null", "n", "a", "mr", "mrs", "ms"}
@@ -679,7 +722,7 @@ DOCUMENT:
 {text[:6000]}
 \"\"\"
 
-Reply with JSON only: {{"full_name": <string|null>, "dob": <string|null>}}"""
+Reply with JSON only: {{"full_name": <string|null>, "dob": {{"year": <number>, "month": <number>, "day": <number>}} or null}}"""
     raw = await call_ollama(model, prompt, system="You extract facts from documents. Respond with JSON only.", num_predict=100)
     data = parse_json(raw)
     if not isinstance(data, dict):
@@ -698,9 +741,13 @@ Reply with JSON only: {{"full_name": <string|null>, "dob": <string|null>}}"""
             if len(toks) > 1:
                 out["first"] = toks[0]
     dob = data.get("dob")
-    if isinstance(dob, str):
-        nums = [int(n) for n in re.findall(r"\d+", dob)]
-        if len(nums) == 3 and all(str(n) in doc_words or f"{n:02d}" in doc_words for n in nums):
+    if isinstance(dob, dict):
+        try:
+            nums = [int(dob.get(k)) for k in ("year", "month", "day")]
+        except (TypeError, ValueError):
+            nums = []
+        # each number must be printed in the document (a year may be written with two digits)
+        if len(nums) == 3 and all(str(n) in doc_words or f"{n:02d}" in doc_words or f"{n % 100:02d}" in doc_words for n in nums):
             out["dob"] = tuple(sorted(nums))
     return out
 
@@ -733,12 +780,18 @@ def pick_verifier(model: str, installed):
 
 
 async def run_job(job, docs, model):
+    n = len(docs)
+    units = {"ident": 1, "map": 5, "verify": 3}  # rough share of the time each step takes, per document
+    total = n * sum(units.values())
     try:
+        waiting(job)
         async with model_lock:  # one job at a time; later uploads queue behind it
+            job["queued"] = False
             # 1. Same person? Check before spending minutes on mapping.
-            job["phase"] = "Checking the documents are for the same person"
             idents = []
-            for d in docs:
+            for k, d in enumerate(docs):
+                report(job, "Checking the documents are for the same person" + (f" ({k + 1} of {n})" if n > 1 else ""),
+                       k * units["ident"] / total)
                 idents.append(await extract_identity(model, d["text"]))
             job["identities"] = [{"filename": d["filename"], "summary": describe(i)} for d, i in zip(docs, idents)]
             ref = next(((d, i) for d, i in zip(docs, idents) if i.get("last") or i.get("dob")), None)
@@ -759,8 +812,9 @@ async def run_job(job, docs, model):
 
             # 2. Map every document with the main model.
             results = []
-            for n, d in enumerate(docs, 1):
-                job["phase"] = f"Mapping fields — document {n} of {len(docs)}"
+            for k, d in enumerate(docs):
+                report(job, f"Mapping fields — document {k + 1} of {n}" if n > 1 else "Mapping fields",
+                       (n * units["ident"] + k * units["map"]) / total)
                 res = await run_model(model, d, second_pass=True)
                 if res.get("error"):
                     results.append({"filename": d["filename"], "error": True, "message": res["message"], "mappings": []})
@@ -771,10 +825,11 @@ async def run_job(job, docs, model):
             # 3. Verify each with the second model (one model swap for the whole batch).
             vmodel = pick_verifier(model, (await models())["models"])
             if vmodel:
-                for n, (d, out) in enumerate(zip(docs, results), 1):
+                for k, (d, out) in enumerate(zip(docs, results)):
                     if out.get("error"):
                         continue
-                    job["phase"] = f"Verifying with a second model — document {n} of {len(docs)}"
+                    report(job, f"Verifying with a second model — document {k + 1} of {n}" if n > 1 else
+                           "Verifying with a second model", (n * (units["ident"] + units["map"]) + k * units["verify"]) / total)
                     vres = await run_model(vmodel, d)
                     if not vres.get("error"):
                         cross_check(out["mappings"], vres["mappings"])
@@ -782,8 +837,8 @@ async def run_job(job, docs, model):
                         mapped = {x.get("matched_schema_field") for x in out["mappings"]}
                         out["verifier_only"] = [m for m in vres["mappings"] if m.get("matched_schema_field") and m["matched_schema_field"] not in mapped]
             job["docs"] = results
+            report(job, "Done", 1)
             job["status"] = "done"
-            job["phase"] = "Done"
     except Exception as e:  # surface model/Ollama problems on the portal instead of hanging
         job["status"] = "error"
         job["message"] = str(getattr(e, "detail", None) or e)
@@ -814,7 +869,7 @@ async def map_fields(files: list[UploadFile] = File(...)):
         docs.append({"filename": f.filename, **doc})
 
     jid = secrets.token_urlsafe(12)
-    job = {"status": "running", "phase": "Queued", "total": len(docs), "docs": [], "identities": [], "warnings": []}
+    job = {"status": "running", "phase": "Starting", "pct": 0, "total": len(docs), "docs": [], "identities": [], "warnings": []}
     JOBS[jid] = job
     for old in list(JOBS)[:-20]:  # keep only the newest 20 jobs
         JOBS.pop(old, None)
@@ -826,17 +881,20 @@ async def map_fields(files: list[UploadFile] = File(...)):
 
 async def run_template_job(job, data, model):
     try:
+        waiting(job)
         async with model_lock:
-            def progress(msg):
-                job["phase"] = msg
+            job["queued"] = False
 
-            job["phase"] = "Reading the form fields"
-            ask = lambda make: _ask(model, make)
-            fields, mapping, notes, matches = await template.map_template(data, ask, ocr_boxes, FIELDS, progress=progress)
+            def progress(msg, frac=None):
+                report(job, msg, frac)
+
+            ask = lambda make, fmt="json": _ask(model, make, fmt=fmt)
+            fields, mapping, notes, matches, plan = await template.map_template(data, ask, ocr_boxes, FIELDS, progress=progress)
         job["fields"] = [{k: f[k] for k in ("id", "name", "kind", "label", "states", "page")} for f in fields]
-        job["_fields"] = fields
+        job["_fields"], job["_plan"] = fields, plan
         job["matches"] = {str(i): {"prop": p, "option": o} for i, (p, o) in matches.items()}
         job["fieldMapping"], job["notes"] = mapping, notes
+        report(job, "Done", 1)
         job["status"] = "done"
     except HTTPException as e:
         job["status"], job["message"] = "error", e.detail
@@ -862,7 +920,7 @@ async def build_template(file: UploadFile = File(...)):
     if not probe:
         raise HTTPException(422, "This PDF has no fillable form fields, so there are no field names to map.")
     jid = secrets.token_urlsafe(12)
-    job = {"status": "running", "phase": "Queued", "kind": "template", "filename": file.filename}
+    job = {"status": "running", "phase": "Starting", "pct": 0, "kind": "template", "filename": file.filename}
     JOBS[jid] = job
     for old in list(JOBS)[:-20]:
         JOBS.pop(old, None)
@@ -883,7 +941,7 @@ async def assemble_template(jid: str, body: dict):
         if isinstance(v, dict) and str(v.get("prop", "")).strip():
             matches[int(k)] = (str(v["prop"]).strip(), str(v.get("option") or ""))
     schema = template.load_schema(FIELDS)
-    mapping, notes = template.build_field_mapping(job["_fields"], matches, schema)
+    mapping, notes = template.build_field_mapping(job["_fields"], matches, schema, job["_plan"])
     return {"fieldMapping": mapping, "notes": notes}
 
 
@@ -909,12 +967,17 @@ async def call_extractor(model, template_, instructions, text=None, images=None)
 
 async def run_pricelist_job(job, text, images, page_texts, model):
     try:
+        waiting(job)
         async with model_lock:
+            job["queued"] = False
+
             async def extract(template_, instructions, text=None, images=None):
                 return await call_extractor(model, template_, instructions, text=text, images=images)
 
             rows, notes = await pricelist.read_price_list(extract, text=text, images=images, page_texts=page_texts,
-                                                          progress=lambda m: job.update(phase=m))
+                                                          progress=lambda m, frac=None: report(job, m, frac),
+                                                          pages_total=len(page_texts) if page_texts else None)
+        report(job, "Done", 1)
         job["rows"], job["notes"], job["status"] = rows, notes, "done"
     except HTTPException as e:
         job["status"], job["message"] = "error", e.detail
@@ -944,13 +1007,13 @@ async def read_pricelist(file: UploadFile = File(...)):
         if not images:
             raise HTTPException(422, "This PDF has no pages.")
     elif name.endswith(".docx"):
-        text = docx_text(data)[0]
+        text = docx_text(data, keep_repeats=True)[0]
         if not text.strip():
             raise HTTPException(422, "No text could be read from this file.")
     else:
         raise HTTPException(415, "Upload the price list as a .pdf or .docx file.")
     jid = secrets.token_urlsafe(12)
-    job = {"status": "running", "phase": "Queued", "kind": "pricelist", "filename": file.filename}
+    job = {"status": "running", "phase": "Starting", "pct": 0, "kind": "pricelist", "filename": file.filename}
     JOBS[jid] = job
     for old in list(JOBS)[:-20]:
         JOBS.pop(old, None)

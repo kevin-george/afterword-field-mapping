@@ -4,13 +4,11 @@ Form values live in widget annotations, not in the page text, so neither text ex
 Each widget is paired with the label printed next to it, using the page's text layer or, for scanned pages, OCR.
 """
 import io
-import re
 
 import pdfplumber
 import pypdf
 
 RADIO, PUSH = 1 << 15, 1 << 16
-GENERIC_STATE = re.compile(r"^(choice|option|opt|radio|button|check ?box)?[\s_-]*\d*$|^(yes|on|true|off)$", re.I)
 
 
 def _inherited(obj, key):
@@ -125,7 +123,7 @@ class Page:
         for width in sorted({min(end, rect[2] + 40), rect[2] + 11, rect[2] + 16}):
             for k in (4, 6, 8):
                 words = self.ocr_crop((rect[2] + 1, rect[1] - 2, max(width, rect[2] + 6), rect[3] + 2), ocr, scales=(k,)).split()
-                tok = re.sub(r"[^\w/&'-]", "", words[0]) if words else ""
+                tok = "".join(ch for ch in words[0] if ch.isalnum() or ch in "_/&'-") if words else ""
                 if tok and len(tok) <= 15:
                     votes[tok] += 1
         if not votes:
@@ -195,19 +193,22 @@ def read_form(data: bytes, ocr=None):
         pg, ws = g["pg"], sorted(g["ws"], key=lambda w: w["rect"][0])
         opts = []
         for i, w in enumerate(ws):
-            lab = w["state"] if w["state"] and not GENERIC_STATE.match(w["state"]) else ""
-            lab = lab or pg.text_right_of(w["rect"])
+            # The text printed beside the button is what a person ticks; the stored value can be anything
+            # ("Choice1"). Both go to the model, which does the matching; the printed text is the value shown.
+            lab = pg.text_right_of(w["rect"])
             if not lab and ocr:
                 end = ws[i + 1]["rect"][0] - 1 if i + 1 < len(ws) else w["rect"][2] + 40
                 lab = pg.ocr_option(w["rect"], end, ocr)
-            opts.append({"label": lab.strip(), "state": w["state"], "on": w["on"]})
+            opts.append({"label": (lab or w["state"]).strip(), "state": w["state"], "on": w["on"]})
         if g["kind"] == "radio":
             sel = [o for o in opts if o["on"]]
-            items.append({"kind": "radio", "label": pg.label_for(ws[0]["rect"], ocr), "value": ", ".join(o["label"] or o["state"] for o in sel),
-                          "options": [o["label"] or o["state"] for o in opts], "page": pno + 1, "rect": ws[0]["rect"]})
+            items.append({"kind": "radio", "label": pg.label_for(ws[0]["rect"], ocr), "value": ", ".join(o["label"] for o in sel),
+                          "options": [o["label"] for o in opts], "stored": [o["state"] for o in opts],
+                          "page": pno + 1, "rect": ws[0]["rect"]})
         else:  # standalone checkbox(es): label is the text printed beside the box
             for w, o in zip(ws, opts):
-                items.append({"kind": "checkbox", "label": o["label"] or pg.label_for(w["rect"], ocr), "value": "checked" if o["on"] else "",
+                beside = o["label"] if o["label"] != w["state"] else ""  # the printed text beside the box, if any
+                items.append({"kind": "checkbox", "label": beside or pg.label_for(w["rect"], ocr), "value": "checked" if o["on"] else "",
                               "options": None, "page": pno + 1, "rect": w["rect"]})
     items.sort(key=lambda i: (i["page"], -i["rect"][3], i["rect"][0]))
     for n, it in enumerate(items, 1):

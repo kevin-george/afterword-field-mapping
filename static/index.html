@@ -63,10 +63,18 @@
   #tpl tr.none td { color: #888; } #tpl tr.edited select { border-color: #1e88e5; }
   .tools { display: flex; gap: .5rem; align-items: center; padding: .4rem 1rem; border-bottom: 1px solid #eee; flex-wrap: wrap; font-size: .85rem; }
   .tools button { padding: .2rem .6rem; font-size: .85rem; }
+  #progress { margin: .6rem 1rem 0; padding: .6rem .75rem; border: 1px solid #cfd8dc; border-radius: 6px; background: #f7fafc; }
+  #progress[hidden] { display: none; }
+  #progress .bar { height: 8px; border-radius: 4px; background: #e3e8ec; overflow: hidden; margin: .35rem 0; }
+  #progress .bar > div { height: 100%; width: 0; background: #1e88e5; transition: width .6s ease; }
+  #progress.queued .bar > div { background: #b0bec5; }
+  #progress .step { font-weight: 600; font-size: .9rem; }
+  #progress .meta { display: flex; justify-content: space-between; color: #666; font-size: .8rem; }
   @media (max-width: 800px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } .pane + .pane { border-left: 0; border-top: 1px solid #ddd; } }
   @media (prefers-color-scheme: dark) {
     #pl th, #tpl th { background: #1a1a1a; }
     body { background: #1a1a1a; color: #ddd; } header, .pane + .pane, .pane h2 { border-color: #333; }
+    #progress { background: #222a30; border-color: #37474f; } #progress .bar { background: #37474f; } #progress .meta { color: #999; }
     #out { background: #262626; } details, .field, .tools { border-color: #333; } .field.mapped input { background: #1f3a22; color: #eee; } #status, .pane h2 { color: #999; } #banner .err { background: #3b1a1a; color: #ffb4ab; } #banner .warn { background: #3a3000; color: #ffe082; }
   }
 </style>
@@ -101,6 +109,11 @@
       <button id="expand">Expand all</button><button id="collapse">Collapse all</button>
       <span style="flex:1"></span>
       <button id="copy">Copy JSON</button><button id="download">Download JSON</button>
+    </div>
+    <div id="progress" hidden role="status" aria-live="polite">
+      <div class="step" id="pstep"></div>
+      <div class="bar"><div id="pbar"></div></div>
+      <div class="meta"><span id="pleft"></span><span id="ptime"></span></div>
     </div>
     <div id="banner"></div>
     <div id="form"><div class="msg">Choose file(s) and click “Read forms”.</div></div>
@@ -245,7 +258,7 @@ $('collapse').onclick = () => document.querySelectorAll('#form details').forEach
 $('copy').onclick = async () => { await navigator.clipboard.writeText(JSON.stringify(output(), null, 2)); $('status').textContent = 'Copied JSON'; };
 $('download').onclick = () => {
   const a = el('a', {href: URL.createObjectURL(new Blob([JSON.stringify(output(), null, 2)], {type: 'application/json'})),
-    download: (meta.filename || 'mapping').replace(/\.[^.]+$/, '') + '.mapped.json'});
+    download: stem(meta.filename || 'mapping') + '.mapped.json'});
   a.click();
 };
 
@@ -258,30 +271,19 @@ $('go').onclick = async () => {
   files.forEach(f => fd.append('files', f));
   $('go').disabled = true; $('file').disabled = true;
   banner('', ''); values = {}; unassigned = []; flags = {}; extra = []; render();
-  const t0 = Date.now();
-  let phase = 'Uploading';
-  const tick = setInterval(() => $('status').textContent = `${phase}… ${Math.round((Date.now() - t0) / 1000)}s`, 500);
+  $('form').replaceChildren();
   try {
-    const r = await fetch('/map', {method: 'POST', body: fd});
-    const start = await r.json();
-    if (!r.ok) throw new Error(start.detail || 'Upload failed');
-    for (;;) {
-      await new Promise(res => setTimeout(res, 2000));
-      const job = await (await fetch('/jobs/' + start.job_id)).json();
-      phase = job.phase || phase;
-      if (job.status === 'running') continue;
-      if (job.status === 'error') { banner('err', 'Error: ' + job.message); break; }
+    const job = await runJob('/map', fd);
+    if (job.status === 'error') { banner('err', 'Error: ' + job.message); render(); }
+    else {
       applyResult(job.docs);
       const notes = [...(job.warnings || []), ...job.docs.filter(d => d.error).map(d => `${d.filename}: ${d.message}`)];
       banner('warn', notes.join('\n'));
       render();
-      break;
     }
   } catch (e) {
-    banner('err', 'Error: ' + e.message);
+    banner('err', 'Error: ' + e.message); render();
   } finally {
-    clearInterval(tick);
-    $('status').textContent = `Done in ${Math.round((Date.now() - t0) / 1000)}s`;
     $('go').disabled = false; $('file').disabled = false;
   }
 };
@@ -317,7 +319,7 @@ function renderTpl() {
     if (cur && ![...sel.options].some(o => o.value === cur)) { sel.append(el('option', {value: cur}, cur + ' (not in schema)')); sel.value = cur; }
     const tr = el('tr', {className: cur ? '' : 'none'},
       el('td', {}, f.name, el('small', {}, f.kind + (f.states.length ? ' · ' + f.states.join(' / ') : '') + (f.label && f.label !== f.name ? ' · ' + f.label.slice(0, 50) : ''))),
-      el('td', {}, sel));
+      el('td', {}, sel, ...(tpl.matches[f.id]?.option ? [el('small', {}, 'ticked for: ' + tpl.matches[f.id].option)] : [])));
     sel.onchange = () => {
       tpl.matches[f.id] = {prop: sel.value, option: ''};
       tr.className = (sel.value ? '' : 'none ') + 'edited'; updateTplSummary();
@@ -338,7 +340,7 @@ $('tplcopy').onclick = async () => { const {fieldMapping} = await assemble(); aw
 $('tpldl').onclick = async () => {
   const {fieldMapping} = await assemble();
   el('a', {href: URL.createObjectURL(new Blob([JSON.stringify({fieldMapping}, null, 2)], {type: 'application/json'})),
-    download: (tpl.filename || 'template').replace(/\.[^.]+$/, '') + '.fieldMapping.json'}).click();
+    download: stem(tpl.filename || 'template') + '.fieldMapping.json'}).click();
 };
 async function runTemplate() {
   if (!files.length) { $('tpl').replaceChildren(el('div', {className: 'msg'}, 'Pick a PDF first.')); return; }
@@ -346,30 +348,72 @@ async function runTemplate() {
   tplSchema = await (await fetch('/template-schema')).json();
   const fd = new FormData(); fd.append('file', files[0]);
   $('go').disabled = true; $('file').disabled = true; $('mode').disabled = true;
-  banner('', ''); $('tpl').replaceChildren(el('div', {className: 'msg'}, 'Reading the form…'));
-  const t0 = Date.now(); let phase = 'Uploading';
-  const tick = setInterval(() => $('status').textContent = `${phase}… ${Math.round((Date.now() - t0) / 1000)}s`, 500);
+  banner('', ''); $('tpl').replaceChildren();
   try {
-    const r = await fetch('/template', {method: 'POST', body: fd});
-    const start = await r.json();
-    if (!r.ok) throw new Error(start.detail || 'Upload failed');
-    for (;;) {
-      await new Promise(res => setTimeout(res, 2000));
-      const job = await (await fetch('/jobs/' + start.job_id)).json();
-      phase = job.phase || phase;
-      if (job.status === 'running') continue;
-      if (job.status === 'error') { banner('err', 'Error: ' + job.message); $('tpl').replaceChildren(); break; }
-      tpl = {jid: start.job_id, filename: job.filename, fields: job.fields, notes: job.notes,
+    const job = await runJob('/template', fd);
+    if (job.status === 'error') { banner('err', 'Error: ' + job.message); }
+    else {
+      tpl = {jid: job.job_id, filename: job.filename, fields: job.fields, notes: job.notes,
              matches: Object.fromEntries(Object.entries(job.matches).map(([k, v]) => [k, v]))};
       renderTpl();
-      break;
     }
   } catch (e) { banner('err', 'Error: ' + e.message); $('tpl').replaceChildren(); }
   finally {
-    clearInterval(tick); $('status').textContent = `Done in ${Math.round((Date.now() - t0) / 1000)}s`;
     $('go').disabled = false; $('file').disabled = false; $('mode').disabled = false;
   }
 }
+
+
+// ---- progress: upload the file(s), then follow the job until it is done ----
+function fmtTime(s) { s = Math.round(s); return s < 60 ? `${s}s` : `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}s`; }
+function upload(url, fd, onPct) {  // XMLHttpRequest, because fetch cannot report upload progress
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', url);
+    x.upload.onprogress = e => { if (e.lengthComputable) onPct(e.loaded / e.total); };
+    x.onload = () => { let body = {}; try { body = JSON.parse(x.responseText); } catch (e) {}
+      x.status < 300 ? resolve(body) : reject(new Error(body.detail || `Upload failed (${x.status})`)); };
+    x.onerror = () => reject(new Error('Upload failed: the server could not be reached.'));
+    x.send(fd);
+  });
+}
+async function runJob(url, fd) {
+  const t0 = Date.now(); let st = {step: 'Uploading', pct: 0, uploading: true, queued: false}, workStart = null;
+  const draw = () => {
+    const now = Date.now(), pct = st.uploading ? st.upload * 100 || 0 : st.pct || 0;
+    $('progress').hidden = false; $('progress').classList.toggle('queued', !!st.queued);
+    $('pstep').textContent = st.uploading ? `Uploading… ${Math.round(pct)}%` : st.step;
+    $('pbar').style.width = `${Math.max(2, pct)}%`;
+    let left = st.uploading ? '' : st.queued ? 'In the queue' : `${Math.round(pct)}% done`;
+    if (!st.uploading && !st.queued && workStart && pct >= 5 && pct < 100) {
+      const rest = (now - workStart) / 1000 * (100 - pct) / pct;
+      left += rest < 60 ? ' · under a minute left' : ` · about ${Math.round(rest / 60)} min left`;
+    }
+    $('pleft').textContent = left; $('ptime').textContent = `${fmtTime((now - t0) / 1000)} elapsed`;
+    $('status').textContent = st.uploading ? 'Uploading…' : `${st.step}…`;
+  };
+  const tick = setInterval(draw, 500); draw();
+  try {
+    const start = await upload(url, fd, f => { st.upload = f; draw(); });
+    st.uploading = false; st.step = 'Starting'; draw();
+    for (;;) {
+      await new Promise(res => setTimeout(res, 1500));
+      const r = await fetch('/jobs/' + start.job_id);
+      if (!r.ok) throw new Error('Lost track of the job (the server may have restarted). Upload again.');
+      const job = await r.json();
+      st = {...st, step: job.phase || st.step, pct: job.pct || 0, queued: !!job.queued};
+      if (!st.queued && !workStart) workStart = Date.now();
+      draw();
+      if (job.status !== 'running') return {...job, job_id: start.job_id};
+    }
+  } finally {
+    clearInterval(tick); $('progress').hidden = true;
+    $('status').textContent = `Done in ${fmtTime((Date.now() - t0) / 1000)}`;
+  }
+}
+
+// File name without its extension, for download names.
+function stem(name) { const i = name.lastIndexOf('.'); return i > 0 ? name.slice(0, i) : name; }
 
 // ---- price list mode: a home's General Price List -> rows matched to standard items ----
 let pl = null, plStd = [];
@@ -391,10 +435,10 @@ function renderPl() {
     const del = el('button', {className: 'del', title: 'Remove this row'}, '×');
     del.onclick = () => { pl.rows.splice(i, 1); renderPl(); };
     tr.append(
-      el('td', {}, String(r.line)),
+      el('td', {}, (r.page ? `p${r.page} · ` : '') + String(r.line)),
       el('td', {}, inp('name'), el('small', {}, r.section), ...r.flags.map(f => el('small', {className: 'flag'}, f))),
       el('td', {}, el('span', {}, r.price_text || '—'), el('small', {title: r.source}, (r.source || '').slice(0, 60))),
-      el('td', {}, type), el('td', {}, inp('price', 'num')), el('td', {}, inp('price_max', 'num')), el('td', {}, inp('unit', 'num')),
+      el('td', {}, type), el('td', {}, inp('price', 'num')), el('td', {}, inp('price_max', 'num')), el('td', {}, inp('unit')),
       el('td', {}, std), el('td', {}, del));
     return tr;
   }).filter(Boolean);
@@ -403,7 +447,7 @@ function renderPl() {
     ...(pl.notes.length ? [el('details', {open: true}, el('summary', {}, `Review notes (${pl.notes.length})`),
       ...pl.notes.map(n => el('div', {className: 'field'}, el('label', {}, n.item), el('span', {}, n.note),
         ...(n.row ? [el('button', {type: 'button', onclick: () => {  // put a row the model left out back in the table
-          pl.rows.push({...n.row, standard: 'other'}); pl.rows.sort((a, b) => (a.line || 1e9) - (b.line || 1e9));
+          pl.rows.push({...n.row, standard: 'other'}); pl.rows.sort((a, b) => ((a.page || 0) - (b.page || 0)) || ((a.line || 1e9) - (b.line || 1e9)));
           pl.notes = pl.notes.filter(x => x !== n); renderPl();
         }}, 'Add back')] : []))))] : []));
   const nf = pl.rows.filter(r => r.flags.length).length;
@@ -414,33 +458,20 @@ $('plFlagged').onchange = () => pl && renderPl();
 $('plcsv').onclick = async () => {
   if (!pl) return;
   const r = await fetch('/pricelist/csv', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({rows: pl.rows})});
-  el('a', {href: URL.createObjectURL(await r.blob()), download: (pl.filename || 'price-list').replace(/\.[^.]+$/, '') + '.prices.csv'}).click();
+  el('a', {href: URL.createObjectURL(await r.blob()), download: stem(pl.filename || 'price-list') + '.prices.csv'}).click();
 };
 async function runPrice() {
   if (!files.length) { $('pl').replaceChildren(el('div', {className: 'msg'}, 'Pick a price list first.')); return; }
   plStd = await (await fetch('/pricelist/standard')).json();
   const fd = new FormData(); fd.append('file', files[0]);
   $('go').disabled = true; $('file').disabled = true; $('mode').disabled = true;
-  banner('', ''); $('pl').replaceChildren(el('div', {className: 'msg'}, 'Reading the price list… (a few minutes)'));
-  const t0 = Date.now(); let phase = 'Uploading';
-  const tick = setInterval(() => $('status').textContent = `${phase}… ${Math.round((Date.now() - t0) / 1000)}s`, 500);
+  banner('', ''); $('pl').replaceChildren();
   try {
-    const r = await fetch('/pricelist', {method: 'POST', body: fd});
-    const start = await r.json();
-    if (!r.ok) throw new Error(start.detail || 'Upload failed');
-    for (;;) {
-      await new Promise(res => setTimeout(res, 2000));
-      const job = await (await fetch('/jobs/' + start.job_id)).json();
-      phase = job.phase || phase;
-      if (job.status === 'running') continue;
-      if (job.status === 'error') { banner('err', 'Error: ' + job.message); $('pl').replaceChildren(); break; }
-      pl = {filename: job.filename, rows: job.rows, notes: job.notes};
-      renderPl();
-      break;
-    }
+    const job = await runJob('/pricelist', fd);
+    if (job.status === 'error') { banner('err', 'Error: ' + job.message); }
+    else { pl = {filename: job.filename, rows: job.rows, notes: job.notes}; renderPl(); }
   } catch (e) { banner('err', 'Error: ' + e.message); $('pl').replaceChildren(); }
   finally {
-    clearInterval(tick); $('status').textContent = `Done in ${Math.round((Date.now() - t0) / 1000)}s`;
     $('go').disabled = false; $('file').disabled = false; $('mode').disabled = false;
   }
 }

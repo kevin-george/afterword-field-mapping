@@ -1,6 +1,5 @@
 """Parse 'Vital json example.docx' (concatenated JSON objects) into schema/fields.json."""
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -60,7 +59,8 @@ def derive_label(name):
                 break
         else:
             prefix, rest = "", name
-    words = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", rest).lower().split()
+    words = "".join(" " + ch if ch.isupper() and k and (rest[k - 1].islower() or rest[k - 1].isdigit()) else ch
+                    for k, ch in enumerate(rest)).lower().split()  # camelCase -> words
     words = [PART.get(w.title(), w) for w in words]
     if rest.startswith("address"):
         words = ["address"] + words[1:] if len(words) > 1 else words

@@ -20,7 +20,7 @@ async def run(path, model, log=None):
         page_texts = pricelist.pdf_page_texts(data)
         text = "\n\n".join(page_texts)
     else:
-        text = app.docx_text(data)[0]
+        text = app.docx_text(data, keep_repeats=True)[0]
     if log:
         open(log, "w").close()  # start a fresh log for this run
 
@@ -33,7 +33,8 @@ async def run(path, model, log=None):
         return out
 
     return await pricelist.read_price_list(extract, text=text, images=images, page_texts=page_texts,
-                                           progress=lambda m: print(m, file=sys.stderr))
+                                           progress=lambda m, frac=None: print(m, file=sys.stderr),
+                                           pages_total=len(page_texts) if page_texts else None)
 
 
 def _words(s):
@@ -76,7 +77,7 @@ def score(rows, expected):
             full += 1
     for i, r in enumerate(rows):
         if i not in used:
-            print(f"  EXTRA    line {r['line']}: {r['name']} = {r['price_text']} -> {r['standard']}")
+            print(f"  EXTRA    p{r['page']} line {r['line']}: {r['name']} = {r['price_text']} -> {r['standard']}")
     return full
 
 

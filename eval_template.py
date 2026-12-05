@@ -12,8 +12,8 @@ import template as T
 
 async def run(pdf, model, with_extras):
     data = open(pdf, "rb").read()
-    ask = lambda make: A._ask(model, make)
-    fields, mapping, notes, _m = await T.map_template(data, ask, A.ocr_boxes, A.FIELDS, with_extras)
+    ask = lambda make, fmt="json": A._ask(model, make, fmt=fmt)
+    fields, mapping, notes, _m, _plan = await T.map_template(data, ask, A.ocr_boxes, A.FIELDS, with_extras)
     return fields, mapping, notes
 
 
