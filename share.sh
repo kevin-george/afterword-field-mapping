@@ -11,7 +11,7 @@ sleep 3
 cloudflared tunnel --no-autoupdate --url http://localhost:8000 > /tmp/afterword_tunnel.log 2>&1 &
 TUN=$!
 for i in $(seq 1 30); do
-  URL=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' /tmp/afterword_tunnel.log | head -1)
+  URL=$(tr ' |' '\n\n' < /tmp/afterword_tunnel.log | grep -F 'https://' | grep -F '.trycloudflare.com' | head -1)
   [ -n "$URL" ] && break; sleep 1
 done
 echo; echo "URL:      $URL"; echo "Username: afterword"; echo "Password: $(cat .password)"; echo; echo "Ctrl+C to stop sharing."
