@@ -1,0 +1,4915 @@
+{
+  "type": "object",
+  "properties": {
+    "caseId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Case ID, Id, Id information"
+    },
+    "convertedCaseId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Converted Case ID, Converted Case Id, Converted Case Id information"
+    },
+    "creator": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Case Creator, Creator, Creator information"
+    },
+    "preneedCaseId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Prened Case ID, Preneed Case Id, Preneed Case Id information"
+    },
+    "convertedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Converted Date, Converted At, Converted At information"
+    },
+    "additionalFamily": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Members, Additional Family, Additional Family information"
+    },
+    "addl_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member's City, City for Additional Family Member, Addl Address City"
+    },
+    "addl_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member's State, State for Additional Family Member, Addl Address State"
+    },
+    "addl_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member's Street Address, Street Address for Additional Family Member, Addl Address Street"
+    },
+    "addl_addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member's Street Address Line 2, Street Address Line 2 for Additional Family Member, Addl Address Street2"
+    },
+    "addl_addressZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member's ZIP Code, ZIP Code for Additional Family Member, Addl Address Postal Code"
+    },
+    "addl_CellPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member's Cell Phone, Additional Family Member's Cell Telephone, Cell Telephone for Additional Family Member"
+    },
+    "addl_Deceased": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "addl_Deceased, Addl Deceased, Addl Deceased information"
+    },
+    "addl_Email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member's Email Address, Email Address for Additional Family Member, Addl Email"
+    },
+    "addl_NameFirst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member's First Name, Additional Family Member's Given Name, Given Name for Additional Family Member"
+    },
+    "addl_NameLast": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member's Last Name, Additional Family Member's Surname, Surname for Additional Family Member"
+    },
+    "addl_NameMiddle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member's Middle Name, Middle Name for Additional Family Member, Addl Middle Name"
+    },
+    "addl_nok": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member is Next of Kin, Addl Next of Kin, Addl Next of Kin information"
+    },
+    "addl_Relationship": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member's Relationship to Decedent, Additional Family Member's Relationship to Deceased Person, Relationship to Deceased Person for Additional Family Member"
+    },
+    "addl_Veteran": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional Family Member's Veteran Status, Veteran Status for Additional Family Member, Addl Veteran"
+    },
+    "addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's City, Deceased Person's City, City for Deceased Person"
+    },
+    "addressCounty": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's County, Deceased Person's County, County for Deceased Person"
+    },
+    "addressCountry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Country, Deceased Person's Country, Country for Deceased Person"
+    },
+    "addressIsWithinLimits": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Address Within City Limits?, Deceased Person's Address Within City Limits?, Address Within City Limits? for Deceased Person"
+    },
+    "addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's State, Deceased Person's State, State for Deceased Person"
+    },
+    "addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Street Address, Deceased Person's Street Address, Street Address for Deceased Person"
+    },
+    "addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Street Address Line 2, Deceased Person's Street Address Line 2, Street Address Line 2 for Deceased Person"
+    },
+    "addressZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's ZIP Code, Deceased Person's ZIP Code, ZIP Code for Deceased Person"
+    },
+    "aftercareCompleted": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Aftercare Services Completed, Aftercare Completed, Aftercare Completed information"
+    },
+    "aftercareDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Aftercare Services Date, Aftercare Date, Aftercare Date information",
+      "extend:type": "date"
+    },
+    "age": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Age in Years, Deceased Person's Age in Years, Age in Years for Deceased Person"
+    },
+    "ageDays": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Age in Days (if under 1 month), Deceased Person's Age in Days (if under 1 month), Age in Days (if under 1 month) for Deceased Person"
+    },
+    "ageHours": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Age in Hours (if under 1 day), Deceased Person's Age in Hours (if under 1 day), Age in Hours (if under 1 day) for Deceased Person"
+    },
+    "ageMinutes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Age in Minutes (if under 1 hour), Deceased Person's Age in Minutes (if under 1 hour), Age in Minutes (if under 1 hour) for Deceased Person"
+    },
+    "ageMonths": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Age in Months (if under 1 year), Deceased Person's Age in Months (if under 1 year), Age in Months (if under 1 year) for Deceased Person"
+    },
+    "alerts": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "alerts, Alerts, Alerts information"
+    },
+    "anatomicalGift": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Anatomical Gift Details, Anatomical Gift, Anatomical Gift information"
+    },
+    "arrangingDirector": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Funeral Director, Arranging Director, Arranging Director information"
+    },
+    "arrangingDirectorId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Funeral Director ID, Arranging Director Id, Arranging Director Id information"
+    },
+    "arrangingDirectorLicenseNumber": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Funeral Director License Number, Arranging Director License Number, Arranging Director License Number information"
+    },
+    "arrangingDirectorLicenseNumberPreneed": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Funeral Director License Number (Preneed), Arranging Director License Number Preneed, Arranging Director License Number Preneed information"
+    },
+    "birth_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Birth City, Deceased Person's Birth City, Birth City for Deceased Person"
+    },
+    "birth_addressCountry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Birth Country (if not US), Deceased Person's Birth Country (if not US), Birth Country (if not US) for Deceased Person"
+    },
+    "birth_addressCounty": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Birth County, Deceased Person's Birth County, Birth County for Deceased Person"
+    },
+    "birth_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Birth State, Deceased Person's Birth State, Birth State for Deceased Person"
+    },
+    "birthDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Date of Birth, Deceased Person's Birth Date, Birth Date for Deceased Person",
+      "extend:type": "date"
+    },
+    "caseNumber": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Funeral Home Case Number, Case Number, Case Number information"
+    },
+    "caseNumberNumeric": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "caseNumberNumeric, Case Number Numeric, Case Number Numeric information"
+    },
+    "caseType": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Type of Funeral Case, Case Type, Case Type information"
+    },
+    "clientType": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Type of Client, Client Type, Client Type information"
+    },
+    "casketColor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Selected Casket Color, Casket Color, Casket Color information"
+    },
+    "casketModel": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Selected Casket Model, Casket Model, Casket Model information"
+    },
+    "casketOrderInfo": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Casket Order Information, Casket Order Info, Casket Order Info information"
+    },
+    "casketSupplier": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Casket Supplier/Manufacturer, Casket Supplier, Casket Supplier information"
+    },
+    "causeOfDeath": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Cause of Death, Cause of Death, Cause of Death information"
+    },
+    "causeOfDeathContagious": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Infectious/Contagious Cause of Death Details, Cause of Death Contagious, Cause of Death Contagious information"
+    },
+    "causeOfDeathInfectious": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Death Due to Infectious/Contagious Disease?, Cause of Death Infectious, Cause of Death Infectious information"
+    },
+    "cellPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Cell Phone Number, Deceased Person's Cell Telephone Number, Cell Telephone Number for Deceased Person"
+    },
+    "cemetery_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery City, Cemetery Address City, Cemetery Address City information"
+    },
+    "cemetery_addressCounty": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery County, Cemetery Address County, Cemetery Address County information"
+    },
+    "cemetery_addressName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery or Memorial Garden Name, Cemetery Address Name, Cemetery Address Name information"
+    },
+    "cemetery_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery State, Cemetery Address State, Cemetery Address State information"
+    },
+    "cemetery_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery Street Address, Cemetery Address Street, Cemetery Address Street information"
+    },
+    "cemetery_addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery Street Address Line 2, Cemetery Address Street2, Cemetery Address Street2 information"
+    },
+    "cemetery_addressZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery ZIP Code, Cemetery Address Postal Code, Cemetery Address Postal Code information"
+    },
+    "cemetery_distanceFromFuneralHomeLocation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Distance From Funeral Home (mi), Cemetery Distance From Funeral Home Location, Cemetery Distance From Funeral Home Location information"
+    },
+    "cemeteryArrivalTime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery Arrival Time for Service, Cemetery Arrival Time, Cemetery Arrival Time information"
+    },
+    "cemeteryBlock": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery Block Number, Cemetery Block, Cemetery Block information"
+    },
+    "cemeteryContactName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery Contact Person's Name, Name for Cemetery Contact Person, Cemetery Contact Name"
+    },
+    "cemeteryGrave": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery Grave Number/Location, Cemetery Grave, Cemetery Grave information"
+    },
+    "cemeteryLot": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery Lot Number, Cemetery Lot, Cemetery Lot information"
+    },
+    "cemeteryMausoleum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery Mausoleum Location, Cemetery Mausoleum, Cemetery Mausoleum information"
+    },
+    "cemeteryPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery Phone Number, Cemetery Telephone Number, Cemetery Phone"
+    },
+    "cemeterySection": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cemetery Section Number/Name, Cemetery Section, Cemetery Section information"
+    },
+    "certifyingPhysician": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician Name, Certifying Physician, Certifying Physician information"
+    },
+    "certifyingPhysician_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician City, Certifying Physician Address City, Certifying Physician Address City information"
+    },
+    "certifyingPhysician_addressName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician Address, Certifying Physician Address Name, Certifying Physician Address Name information"
+    },
+    "certifyingPhysician_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician State, Certifying Physician Address State, Certifying Physician Address State information"
+    },
+    "certifyingPhysician_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician Address Street, Certifying Physician Address Street information, Certifying Physician Address Street details"
+    },
+    "certifyingPhysician_addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician Address Street 2, Certifying Physician Address Street2, Certifying Physician Address Street2 information"
+    },
+    "certifyingPhysician_addressZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician Zip, Certifying Physician Postal Code, Certifying Physician Address Postal Code"
+    },
+    "certifyingPhysician_cellPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician Cell Phone, Certifying Physician Cell Telephone, Certifying Physician Cell Phone information"
+    },
+    "certifyingPhysician_fax": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician Fax, Certifying Physician Fax information, Certifying Physician Fax details"
+    },
+    "certifyingPhysicianLicenseNumber": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician License Number, Certifying Physician License Number information, Certifying Physician License Number details"
+    },
+    "certifyingPhysicianTitle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician Title, Certifying Physician Title information, Certifying Physician Title details"
+    },
+    "certifyingPhysicianType": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifier Type, Certifying Physician Type, Certifying Physician Type information"
+    },
+    "certifyingWasCoronerContacted": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Was Coroner Contacted?, Certifying Was Coroner Contacted, Certifying Was Coroner Contacted information"
+    },
+    "citizenshipCountry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Country of Citizenship, Citizenship Country, Citizenship Country information"
+    },
+    "citizenshipUS": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "US Citizen, Citizenship US, Citizenship US information"
+    },
+    "conditionofdecedent": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "conditionofdecedent, Conditionofdecedent, Conditionofdecedent information"
+    },
+    "contractDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contract Due Date, Contract Date, Contract Date information",
+      "extend:type": "date"
+    },
+    "contractSignedDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contract Signed Date, Contract Signed Date information, Contract Signed Date details",
+      "extend:type": "date"
+    },
+    "countyFunding": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "County Funding, County Funding information, County Funding details"
+    },
+    "cremationAuthorized": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremation Authorized, Cremation Authorized information, Cremation Authorized details"
+    },
+    "cremationAuthorizedBy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremation Authorized By, Cremation Authorized By information, Cremation Authorized By details"
+    },
+    "cremationAuthorizedTimestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremation Authorization Date/Time, Cremation Authorized Timestamp, Cremation Authorized Timestamp information"
+    },
+    "cremainsStorageEndDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Storage of Cremated Remains End, Cremains Storage End Date, Cremains Storage End Date information",
+      "extend:type": "date"
+    },
+    "cremainsStorageStartDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Storage of Cremated Remains Start, Cremains Storage Start Date, Cremains Storage Start Date information",
+      "extend:type": "date"
+    },
+    "cremains_addressContactName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremains ShippingAddress Contact Name, Cremains Address Contact Name, Cremains Address Contact Name information"
+    },
+    "cremains_addressContactRelationship": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremains Shipping Address Contact Relationship, Cremains Address Contact Relationship, Cremains Address Contact Relationship information"
+    },
+    "cremains_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremains Shipping Address City, Cremains Address City, Cremains Address City information"
+    },
+    "cremains_addressCounty": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "cremains_addressCounty, Cremains Address County, Cremains Address County information"
+    },
+    "cremains_addressName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "cremains_addressName, Cremains Address Name, Cremains Address Name information"
+    },
+    "cremains_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremains Shipping Address State, Cremains Address State, Cremains Address State information"
+    },
+    "cremains_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremains Shipping Address Street, Cremains Address Street, Cremains Address Street information"
+    },
+    "cremains_addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremains Shipping Address Street 2, Cremains Address Street2, Cremains Address Street2 information"
+    },
+    "cremains_addressZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremains Shipping Address Zip, Cremains Shipping Address Postal Code, Cremains Address Postal Code"
+    },
+    "crematory_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Crematory City, Crematory Address City, Crematory Address City information"
+    },
+    "crematory_addressName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Crematory Name, Crematory Address Name, Crematory Address Name information"
+    },
+    "crematory_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Crematory State, Crematory Address State, Crematory Address State information"
+    },
+    "crematory_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Crematory Address, Crematory Address Street, Crematory Address Street information"
+    },
+    "crematory_addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Crematory Address 2, Crematory Address Street2, Crematory Address Street2 information"
+    },
+    "crematory_addressZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Crematory Zip, Crematory Postal Code, Crematory Address Postal Code"
+    },
+    "dateOfDeath": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Date of Death, Deceased Person's Date of Death, Date of Death for Deceased Person",
+      "extend:type": "date"
+    },
+    "dodJYear": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "dodJYear, Dod JYear, Dod JYear information"
+    },
+    "dodJMonth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "dodJMonth, Dod JMonth, Dod JMonth information"
+    },
+    "dodJDay": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "dodJDay, Dod JDay, Dod JDay information"
+    },
+    "dateOfDisposition": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of Final Disposition, Date of Disposition, Date of Disposition information",
+      "extend:type": "date"
+    },
+    "dcApprovedByFamily": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "dcApprovedByFamily, Dc Approved By Family, Dc Approved By Family information"
+    },
+    "dcCompByFh": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DC Comp by FH, Dc Comp By Fh, Dc Comp By Fh information"
+    },
+    "dcCopies": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DC Copies, Dc Copies, Dc Copies information"
+    },
+    "dcCopiesTemporary": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DC Copies Temporary, Dc Copies Temporary, Dc Copies Temporary information"
+    },
+    "dcCopiesAttorney": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "dcCopiesAttorney, Dc Copies Attorney, Dc Copies Attorney information"
+    },
+    "dcDoctorSigned": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DC Doctor Signed, Dc Doctor Signed, Dc Doctor Signed information"
+    },
+    "dcOkToCremate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DC OK to Cremate, Dc Ok to Cremate, Dc Ok to Cremate information"
+    },
+    "dcSentToDoctor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DC Sent to Doctor, Dc Sent to Doctor, Dc Sent to Doctor information"
+    },
+    "dcStateRegistrar": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DC State Registrar, Dc State Registrar, Dc State Registrar information"
+    },
+    "deceasedRelativeDod__c": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Deceased Relative Date of Death, Deceased Relative Dod C, Deceased Relative Dod C information"
+    },
+    "deceasedRelativeName__c": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Deceased Relative Name, Deceased Relative Name C, Deceased Relative Name C information"
+    },
+    "demogEthnicity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Ethnicity, Deceased Person's Ethnicity, Ethnicity for Deceased Person"
+    },
+    "demogHispanicOrigin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Hispanic Origin, Deceased Person's Hispanic Origin, Hispanic Origin for Deceased Person"
+    },
+    "demogHispanicOriginOther": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Hispanic Origin (Other), Deceased Person's Hispanic Origin (Other), Hispanic Origin (Other) for Deceased Person"
+    },
+    "demogRace": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Race, Deceased Person's Race, Race for Deceased Person"
+    },
+    "demogAllRaces": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's All Races, Deceased Person's All Races, All Races for Deceased Person"
+    },
+    "disposition": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Method of Final Disposition, Disposition, Disposition information"
+    },
+    "donationUrl": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Memorial Donation URL, Donation Url, Donation Url information"
+    },
+    "dressing_cremationInstructions": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Special Cremation Instructions, Dressing Cremation Instructions, Dressing Cremation Instructions information"
+    },
+    "dressing_hairDresserContactedBy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hair Dresser Contacted By Staff Member, Dressing Hair Dresser Contacted By, Dressing Hair Dresser Contacted By information"
+    },
+    "dressing_hairDresserName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hair Dresser's Name, Name for Hair Dresser, Dressing Hair Dresser Name"
+    },
+    "dressing_hairNotes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hair Styling Notes for Decedent, Hair Styling Notes for Deceased Person, Dressing Hair Notes"
+    },
+    "dressing_instructions": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Dressing Instructions for Decedent, Dressing Instructions for Deceased Person, Dressing Instructions"
+    },
+    "dressing_itemsRemoved": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Items Removed from Decedent, Items Removed from Deceased Person, Dressing Items Removed"
+    },
+    "email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Email Address, Deceased Person's Email Address, Email Address for Deceased Person"
+    },
+    "embalmerLicenseNumber": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embalmer's License Number, License Number for Embalmer, Embalmer License Number"
+    },
+    "embalmerName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embalmer's Full Name, Embalmer's Complete Name, Complete Name for Embalmer"
+    },
+    "embalmingReason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embalming Reason, Embalming Reason information, Embalming Reason details"
+    },
+    "embalmingAuthorized": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embalming Authorized, Embalming Authorized information, Embalming Authorized details"
+    },
+    "embalmingAuthorizedDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embalming Authorized Date, Embalming Authorized Date information, Embalming Authorized Date details",
+      "extend:type": "date"
+    },
+    "embalmingAuthorizedTime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embalming Authorized Time, Embalming Authorized Time information, Embalming Authorized Time details"
+    },
+    "embalmingAuthorizingAgent": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embalming Authorizing Agent, Embalming Authorizing Agent information, Embalming Authorizing Agent details"
+    },
+    "embalmingAuthorizingAgentRelationship": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embalming Authorizing Agent Relationship, Embalming Authorizing Agent Relationship information, Embalming Authorizing Agent Relationship details"
+    },
+    "employer": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Employer, Deceased Person's Employer, Employer for Deceased Person"
+    },
+    "fathersBirth_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Father's Birth City, Deceased Person's Father's Birth City, Father's Birth City for Deceased Person"
+    },
+    "fathersBirth_addressCountry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Father's Birth Country, Deceased Person's Father's Birth Country, Father's Birth Country for Deceased Person"
+    },
+    "fathersBirth_addressCounty": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Father's Birth County, Deceased Person's Father's Birth County, Father's Birth County for Deceased Person"
+    },
+    "fathersBirth_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Father's Birth State, Deceased Person's Father's Birth State, Father's Birth State for Deceased Person"
+    },
+    "fathersBirthplace": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "fathersBirthplace, Fathers Birthplace, Fathers Birthplace information"
+    },
+    "fathersNamePrefix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "fathersNamePrefix, Fathers Prefix Name, Fathers Prefix Name information"
+    },
+    "fathersNameFirst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Father's First Name, Deceased Person's Father's Given Name, Father's Given Name for Deceased Person"
+    },
+    "fathersNameLast": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Father's Last Name, Deceased Person's Father's Surname, Father's Surname for Deceased Person"
+    },
+    "fathersNameMiddle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Father's Middle Name, Deceased Person's Father's Middle Name, Father's Middle Name for Deceased Person"
+    },
+    "fathersNameSuffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "fathersNameSuffix, Fathers Suffix Name, Fathers Suffix Name information"
+    },
+    "fathersPassing": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Is Decedent's Father Deceased?, Is Deceased Person's Father Deceased?, Father Deceased? for Is Deceased Person"
+    },
+    "followUpPreference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Follow Up Preference, Follow Up Preference information, Follow Up Preference details"
+    },
+    "funeralDirector": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Secondary Funeral Director (deprecated), Funeral Director, Funeral Director information"
+    },
+    "funeralHomeLocation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Funeral Home Location Name, Funeral Home Location, Funeral Home Location information"
+    },
+    "funeralHomeLocationId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Funeral Home Location ID, Funeral Home Location Id, Funeral Home Location Id information"
+    },
+    "funeralType__c": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Funeral Type, Funeral Type C, Funeral Type C information"
+    },
+    "grandparentOf": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Grandparent Of, Grandparent of, Grandparent of information"
+    },
+    "greatGrandparentOf": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Great Grandparent Of, Great Grandparent of, Great Grandparent of information"
+    },
+    "hairColor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Hair Color, Deceased Person's Hair Color, Hair Color for Deceased Person"
+    },
+    "hasAutopsyPerformed": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Was an Autopsy Performed?, Has Autopsy Performed, Has Autopsy Performed information"
+    },
+    "hasInformedScattering": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Informed Relatives of Scaterring?, Has Informed Scattering, Has Informed Scattering information"
+    },
+    "hasInsurancePolicy": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Insurance Policy?, Has Insurance Policy, Has Insurance Policy information"
+    },
+    "hasObjectionScattering": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Relatives Object to Scaterring?, Has Objection Scattering, Has Objection Scattering information"
+    },
+    "hasOtherImplants": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Decedent has Other Implants?, Deceased Person has Other Implants?, Has Other Implants"
+    },
+    "hasPacemaker": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Decedent has Pacemaker?, Deceased Person has Pacemaker?, Has Pacemaker"
+    },
+    "hasLegallyDesignatedIndividual": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Decedent has Legally Designated Individual?, Deceased Person has Legally Designated Individual?, Has Legally Designated Individual"
+    },
+    "heightFeet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Height (Feet), Deceased Person's Height (Feet), Height (Feet) for Deceased Person"
+    },
+    "heightInches": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Height (Inches), Deceased Person's Height (Inches), Height (Inches) for Deceased Person"
+    },
+    "highestEducation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Highest Education Level, Deceased Person's Highest Education Level, Highest Education Level for Deceased Person"
+    },
+    "hospice_addressName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hospice Name, Hospice Address Name, Hospice Address Name information"
+    },
+    "hospice_contactName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hospice Contact Name, Hospice Contact Name information, Hospice Contact Name details"
+    },
+    "hospice_contactPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hospice Contact Phone, Hospice Contact Telephone, Hospice Contact Phone information"
+    },
+    "implantedDevicesDescription": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Implanted Devices Description, Implanted Devices Description information, Implanted Devices Description details"
+    },
+    "industry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Industry of Employment, Deceased Person's Industry of Employment, Industry of Employment for Deceased Person"
+    },
+    "insurance_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurance Company City, Insurance Address City, Insurance Address City information"
+    },
+    "insurance_addressName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurance Company, Insurance Address Name, Insurance Address Name information"
+    },
+    "insurance_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurance Company State, Insurance Address State, Insurance Address State information"
+    },
+    "insurance_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurance Company Street, Insurance Address Street, Insurance Address Street information"
+    },
+    "insurance_addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurance Company Street 2, Insurance Address Street2, Insurance Address Street2 information"
+    },
+    "insurance_addressZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurance Company Zip, Insurance Company Postal Code, Insurance Address Postal Code"
+    },
+    "insurancePolicyNumber": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurance Policy Number, Insurance Policy Number information, Insurance Policy Number details"
+    },
+    "insurancePolicyValue": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurance Policy Amount, Insurance Policy Value, Insurance Policy Value information"
+    },
+    "internalComments": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Internal Staff Comments, Internal Comments, Internal Comments information"
+    },
+    "invoice": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "invoice, Invoice, Invoice information"
+    },
+    "invoiceDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Invoice Date, Invoice Date information, Invoice Date details",
+      "extend:type": "date"
+    },
+    "isArchived": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Case Archived, Is Archived, Is Archived information"
+    },
+    "isLocked": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Case Record Locked, Is Locked, Is Locked information"
+    },
+    "isThereAWill": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Is there a will?, Is There AWill, Is There AWill information"
+    },
+    "lastInvoiceDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Last Invoice Date, Last Invoice Date information, Last Invoice Date details",
+      "extend:type": "date"
+    },
+    "lunchEstimatedAttendance": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Lunch Estimated Attendance, Lunch Estimated Attendance information, Lunch Estimated Attendance details"
+    },
+    "lunchNotes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Lunch Notes, Lunch Notes information, Lunch Notes details"
+    },
+    "main_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact/Informant's City, Primary Contact/Informant's City, City for Primary Contact/Informant"
+    },
+    "main_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact/Informant's State, Primary Contact/Informant's State, State for Primary Contact/Informant"
+    },
+    "main_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact/Informant's Street Address, Primary Contact/Informant's Street Address, Street Address for Primary Contact/Informant"
+    },
+    "main_addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact/Informant's Street Address Line 2, Primary Contact/Informant's Street Address Line 2, Street Address Line 2 for Primary Contact/Informant"
+    },
+    "main_addressZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact/Informant's ZIP Code, Primary Contact/Informant's ZIP Code, ZIP Code for Primary Contact/Informant"
+    },
+    "main_authorizingAgentApproval": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Authorizing Agent Approval, Main Contact Authorizing Agent Approval, Main Contact Authorizing Agent Approval information"
+    },
+    "main_cellPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact/Informant's Cell Phone, Primary Contact/Informant's Cell Telephone, Cell Telephone for Primary Contact/Informant"
+    },
+    "main_email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact/Informant's Email Address, Primary Contact/Informant's Email Address, Email Address for Primary Contact/Informant"
+    },
+    "main_homePhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact/Informant's Home Phone, Primary Contact/Informant's Home Telephone, Home Telephone for Primary Contact/Informant"
+    },
+    "main_idVerificationPhoto": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main/Informant's ID Verification Photo, ID Verification Photo for Main/Informant, Main Contact Id Verification Photo"
+    },
+    "noks_idVerificationPhoto": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "noks_idVerificationPhoto, Noks Id Verification Photo, Noks Id Verification Photo information"
+    },
+    "idVerifications": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "idVerifications, Id Verifications, Id Verifications information"
+    },
+    "main_nameFirst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main/Informant's First Name, Main/Informant's Given Name, Given Name for Main/Informant"
+    },
+    "main_nameLast": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main/Informant's Last Name, Main/Informant's Surname, Surname for Main/Informant"
+    },
+    "main_nameMaiden": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main/Informant's Maiden Name, Maiden Name for Main/Informant, Main Contact Maiden Name"
+    },
+    "main_nameMiddle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main/Informant's Middle Name, Middle Name for Main/Informant, Main Contact Middle Name"
+    },
+    "main_nameSuffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main/Informant's Suffix, Suffix for Main/Informant, Main Contact Suffix Name"
+    },
+    "main_spouseNameFirst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main/Informant's Spouse First Name, Main/Informant's Spouse Given Name, Spouse Given Name for Main/Informant"
+    },
+    "main_nok": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Whether the Main Contact is Next of Kin, Whether the Primary Contact is Next of Kin, Main Contact Next of Kin"
+    },
+    "main_cellPhoneOkToText": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "OK to text main contact?, Main Contact Cell Phone Ok to Text, Main Contact Cell Phone Ok to Text information"
+    },
+    "main_relationship": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main/Informant's Relationship, Relationship for Main/Informant, Main Contact Relationship"
+    },
+    "main_roles": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main/Informant's Roles, Roles for Main/Informant, Main Contact Roles"
+    },
+    "main_sameAsDecedentAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main/Informant's Same as Decedent's Address, Main/Informant's Same as Deceased Person's Address, Same as Deceased Person's Address for Main/Informant"
+    },
+    "main_suffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "main_suffix, Main Contact Suffix, Main Contact Suffix information"
+    },
+    "main_title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "main_title, Main Contact Title, Main Contact Title information"
+    },
+    "main_veteran": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main/Informant is Veteran, Main Contact Veteran, Main Contact Veteran information"
+    },
+    "main_whyAreYouCompleting": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Why are you completing this form?, Main Contact Why Are You Completing, Main Contact Why Are You Completing information"
+    },
+    "main_ssn": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main/Informant's SSN, SSN for Main/Informant, Main Contact Social Security Number"
+    },
+    "informant_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's City, City for Informant, Informant Address City"
+    },
+    "informant_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's State, State for Informant, Informant Address State"
+    },
+    "informant_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Street Address, Street Address for Informant, Informant Address Street"
+    },
+    "informant_addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Street Address Line 2, Street Address Line 2 for Informant, Informant Address Street2"
+    },
+    "informant_addressZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's ZIP Code, ZIP Code for Informant, Informant Address Postal Code"
+    },
+    "informant_authorizingAgentApproval": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Authorizing Agent Approval (Informant), Informant Authorizing Agent Approval, Informant Authorizing Agent Approval information"
+    },
+    "informant_cellPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Cell Phone, Informant's Cell Telephone, Cell Telephone for Informant"
+    },
+    "informant_email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Email Address, Email Address for Informant, Informant Email"
+    },
+    "informant_homePhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Home Phone, Informant's Home Telephone, Home Telephone for Informant"
+    },
+    "informant_nameFirst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's First Name, Informant's Given Name, Given Name for Informant"
+    },
+    "informant_nameLast": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Last Name, Informant's Surname, Surname for Informant"
+    },
+    "informant_nameMaiden": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Maiden Name, Maiden Name for Informant, Informant Maiden Name"
+    },
+    "informant_nameMiddle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Middle Name, Middle Name for Informant, Informant Middle Name"
+    },
+    "informant_nameSuffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Suffix, Suffix for Informant, Informant Suffix Name"
+    },
+    "informant_spouseNameFirst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Spouse First Name, Informant's Spouse Given Name, Spouse Given Name for Informant"
+    },
+    "informant_isMainContact": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant is Main Contact, Informant is Primary Contact, Informant Is Main Contact Contact"
+    },
+    "informant_nok": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Whether the Informant is Next of Kin, Informant Next of Kin, Informant Next of Kin information"
+    },
+    "informant_cellPhoneOkToText": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "OK to text informant?, Informant Cell Phone Ok to Text, Informant Cell Phone Ok to Text information"
+    },
+    "informant_relationship": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Relationship, Relationship for Informant, Informant Relationship"
+    },
+    "informant_roles": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Roles, Roles for Informant, Informant Roles"
+    },
+    "informant_sameAsDecedentAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Same as Decedent's Address, Informant's Same as Deceased Person's Address, Same as Deceased Person's Address for Informant"
+    },
+    "informant_sameAsMainAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's Same as Main Contact's Address, Informant's Same as Primary Contact's Address, Same as Primary Contact's Address for Informant"
+    },
+    "informant_suffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "informant_suffix, Informant Suffix, Informant Suffix information"
+    },
+    "informant_title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "informant_title, Informant Title, Informant Title information"
+    },
+    "informant_veteran": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant is Veteran, Informant Veteran, Informant Veteran information"
+    },
+    "informant_whyAreYouCompleting": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Why are you completing this form? (Informant), Informant Why Are You Completing, Informant Why Are You Completing information"
+    },
+    "informant_ssn": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant's SSN, SSN for Informant, Informant Social Security Number"
+    },
+    "mannerOfDeath": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Manner of death, Manner of Death, Manner of Death information"
+    },
+    "martialStatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Marital Status, Martial Status, Martial Status information"
+    },
+    "memberships__c": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Memberships, Memberships C, Memberships C information"
+    },
+    "memorialsName__c": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Memorial Name, Memorials Name C, Memorials Name C information"
+    },
+    "militaryBranch": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Military Branch of Service, Military Branch, Military Branch information"
+    },
+    "militaryConflicts": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Wars/Conflicts Served In, Military Conflicts, Military Conflicts information"
+    },
+    "militaryDateEntered": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Military Date Entered Active Duty, Military Date Entered, Military Date Entered information"
+    },
+    "militaryDateReleased": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Military Date Released from Active Duty, Military Date Released, Military Date Released information"
+    },
+    "militaryDischargeType": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Discharge Type, Military Discharge Type, Military Discharge Type information"
+    },
+    "militaryHonors": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Military Honors, Military Honors information, Military Honors details"
+    },
+    "militaryServiceNumber": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Military Service Numberr, Military Service Number, Military Service Number information"
+    },
+    "militaryVAFileNumber": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Military VA File Number, Military VAFile Number, Military VAFile Number information"
+    },
+    "mothersBirth_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's City of Birth, City of Birth for Mother, Mothers Birth Address City"
+    },
+    "mothersBirth_addressCountry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's Country of Birth, Country of Birth for Mother, Mothers Birth Address Country"
+    },
+    "mothersBirth_addressCounty": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's County of Birth, County of Birth for Mother, Mothers Birth Address County"
+    },
+    "mothersBirth_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's State of Birth, State of Birth for Mother, Mothers Birth Address State"
+    },
+    "mothersBirthplace": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "mothersBirthplace, Mothers Birthplace, Mothers Birthplace information"
+    },
+    "mothersNamePrefix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "mothersNamePrefix, Mothers Prefix Name, Mothers Prefix Name information"
+    },
+    "mothersNameFirst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's First Name, Mother's Given Name, Given Name for Mother"
+    },
+    "mothersNameLast": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's Last Name, Mother's Surname, Surname for Mother"
+    },
+    "mothersNameMaiden": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's Maiden Name, Maiden Name for Mother, Mothers Maiden Name"
+    },
+    "mothersNameMiddle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's Middle Name, Middle Name for Mother, Mothers Middle Name"
+    },
+    "mothersNameSuffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "mothersNameSuffix, Mothers Suffix Name, Mothers Suffix Name information"
+    },
+    "mothersPassing": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother Has Passed, Mothers Passing, Mothers Passing information"
+    },
+    "namePrefix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Prefix, Deceased Person's Prefix, Prefix for Deceased Person"
+    },
+    "nameAlias": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Alias, Deceased Person's Alias, Alias for Deceased Person"
+    },
+    "nameFirst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's First Name, Deceased Person's Given Name, Given Name for Deceased Person"
+    },
+    "nameHebrew": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Hebrew Name, Deceased Person's Hebrew Name, Hebrew Name for Deceased Person"
+    },
+    "nameLast": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Last Name, Deceased Person's Surname, Surname for Deceased Person"
+    },
+    "nameSuffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Suffix, Deceased Person's Suffix, Suffix for Deceased Person"
+    },
+    "nameMaiden": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Maiden Name, Deceased Person's Maiden Name, Maiden Name for Deceased Person"
+    },
+    "nameMiddle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Middle Name, Deceased Person's Middle Name, Middle Name for Deceased Person"
+    },
+    "nameNick": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Nickname, Deceased Person's Nickname, Nickname for Deceased Person"
+    },
+    "namePrinted": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Printed Name, Deceased Person's Printed Name, Printed Name for Deceased Person"
+    },
+    "nglAnotherLifeInsurance": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Which life insurance company?, Ngl Another Life Insurance, Ngl Another Life Insurance information"
+    },
+    "nglAnotherLifeInsuranceBool": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Do you have another life insurance policy or annuity contract in force?, Ngl Another Life Insurance Bool, Ngl Another Life Insurance Bool information"
+    },
+    "nglAnotherLifeInsuranceReplace": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Do you intend to replace your current contract with this policy?, Ngl Another Life Insurance Replace, Ngl Another Life Insurance Replace information"
+    },
+    "nglMultipayLife": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Multi Pay Life, Ngl Multipay Life, Ngl Multipay Life information"
+    },
+    "nglPaymentMode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Payment Mode, Ngl Payment Mode, Ngl Payment Mode information"
+    },
+    "nglPlan": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Payment Plan, Ngl Plan, Ngl Plan information"
+    },
+    "nglPrearrangedPlan": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Do you presently have a prearranged funeral plan of any kind with a funeral home?, Ngl Prearranged Plan, Ngl Prearranged Plan information"
+    },
+    "nglPrearrangedPlanHome": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Which prearrangement company?, Ngl Prearranged Plan Home, Ngl Prearranged Plan Home information"
+    },
+    "nglPrearrangedPlanHomeReplace": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Do you intend to replace the funding of your existing prearranged plan with this Policy?, Ngl Prearranged Plan Home Replace, Ngl Prearranged Plan Home Replace information"
+    },
+    "nglStatementOfHealth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Statement of Health, Ngl Statement of Health, Ngl Statement of Health information"
+    },
+    "nokSsn": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Next of Kin SSN, Next of Kin Social Security Number, Next of Kin Social Security Number information"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "notes, Notes, Notes information"
+    },
+    "numberOfChildren": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Number of Decedent's Children, Number of Deceased Person's Children, Children for Number of Deceased Person"
+    },
+    "numberOfChildrenList": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Children (oldest to youngest with spouse info), Number of Children List, Number of Children List information"
+    },
+    "numberOfGrandChildren": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Number of Decedent's Grand Children, Number of Deceased Person's Grand Children, Grand Children for Number of Deceased Person"
+    },
+    "numberOfGrandChildrenList": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Grandchildren (oldest to youngest with spouse info), Number of Grand Children List, Number of Grand Children List information"
+    },
+    "numberOfGreatGrandChildren": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Number of Decedent's Great Grand Children, Number of Deceased Person's Great Grand Children, Great Grand Children for Number of Deceased Person"
+    },
+    "numberOfSiblingsList": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Siblings (oldest to youngest with spouse info), Number of Siblings List, Number of Siblings List information"
+    },
+    "occupation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Occupation, Deceased Person's Occupation, Occupation for Deceased Person"
+    },
+    "organDonor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Organ Donor, Organ Donor information, Organ Donor details"
+    },
+    "parentOf": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Parent Of, Parent of, Parent of information"
+    },
+    "peopleToNotify__c": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "People to Notify, People to Notify C, People to Notify C information"
+    },
+    "pickup_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Place of Death City, Pickup Address City, Pickup Address City information"
+    },
+    "pickup_addressCounty": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Place of Death County, Pickup Address County, Pickup Address County information"
+    },
+    "pickup_addressIsWithinLimits": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Place of Death Within City Limits?, Pickup Address Is Within Limits, Pickup Address Is Within Limits information"
+    },
+    "pickup_addressName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Place of Death Facility Name, if applicable, Pickup Address Name, Pickup Address Name information"
+    },
+    "pickup_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Place of Death State, Pickup Address State, Pickup Address State information"
+    },
+    "pickup_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Place of Death Address, Pickup Address Street, Pickup Address Street information"
+    },
+    "pickup_addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Place of Death Address 2, Pickup Address Street2, Pickup Address Street2 information"
+    },
+    "pickup_addressZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Place of Death Zip, Place of Death Postal Code, Pickup Address Postal Code"
+    },
+    "pickup_contactFirstName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contact First Name, Contact Given Name, Pickup Contact First Name"
+    },
+    "pickup_contactLastName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contact Last Name, Contact Surname, Pickup Contact Last Name"
+    },
+    "pickup_contactPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contact Phone, Contact Telephone, Pickup Contact Phone"
+    },
+    "pickup_hasStairs": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Has stairs, Pickup Has Stairs, Pickup Has Stairs information"
+    },
+    "pickup_isFamilyPresent": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Place of Death Is Family Present?, Pickup Is Family Present, Pickup Is Family Present information"
+    },
+    "pickup_isMedicalExaminerCase": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Is this a Medical Examiner case?, Pickup Is Medical Examiner Case, Pickup Is Medical Examiner Case information"
+    },
+    "pickup_isReady": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Place of Death Is Ready for Pickup?, Pickup Is Ready, Pickup Is Ready information"
+    },
+    "pickup_locationWithinHome": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Location within home, Pickup Location Within Home, Pickup Location Within Home information"
+    },
+    "pickup_medicalExaminerName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Medical Examiner Name, Pickup Medical Examiner Name, Pickup Medical Examiner Name information"
+    },
+    "pickup_medicalExaminerPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Medical Examiner Phone, Medical Examiner Telephone, Pickup Medical Examiner Phone"
+    },
+    "pickup_policeOfficerName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Police Officer Name, Pickup Police Officer Name, Pickup Police Officer Name information"
+    },
+    "pickup_policeOfficerPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Police Officer Phone, Police Officer Telephone, Pickup Police Officer Phone"
+    },
+    "pickup_requireAdditionalStaff": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Require Additional Staff, Pickup Require Additional Staff, Pickup Require Additional Staff information"
+    },
+    "pickup_underHospice": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Under Hospice Care, Pickup Under Hospice, Pickup Under Hospice information"
+    },
+    "pickup_distanceFromFuneralHomeLocation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Distance From Funeral Home, Pickup Distance From Funeral Home Location, Pickup Distance From Funeral Home Location information"
+    },
+    "plan": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Plan, Plan information, Plan details"
+    },
+    "preplanFunded": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Preplan Funded, Preplan Funded information, Preplan Funded details"
+    },
+    "primaryCarePhysician_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Care Physician City, Primary Care Physician Address City, Primary Care Physician Address City information"
+    },
+    "primaryCarePhysician_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Care Physician State, Primary Care Physician Address State, Primary Care Physician Address State information"
+    },
+    "primaryCarePhysician_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Care Physician Address, Primary Care Physician Address Street, Primary Care Physician Address Street information"
+    },
+    "primaryCarePhysician_addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Care Physician Address 2, Primary Care Physician Address Street2, Primary Care Physician Address Street2 information"
+    },
+    "primaryCarePhysician_fax": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Care Physician Fax, Primary Care Physician Fax information, Primary Care Physician Fax details"
+    },
+    "primaryCarePhysician_nameFirst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Care Physician First Name, Primary Care Physician Given Name, Primary Care Physician First Name information"
+    },
+    "primaryCarePhysician_nameLast": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Care Physician Last Name, Primary Care Physician Surname, Primary Care Physician Last Name information"
+    },
+    "primaryCarePhysician_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Care Physician Phone, Primary Care Physician Telephone, Primary Care Physician Phone information"
+    },
+    "primaryPurchaseMethod": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Purchase Method, Primary Purchase Method information, Primary Purchase Method details"
+    },
+    "printedMaterialsNotes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Printed Materials/Programs Notes, Printed Materials Notes, Printed Materials Notes information"
+    },
+    "reception_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reception City, Reception Address City, Reception Address City information"
+    },
+    "reception_addressName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reception Location Name, Reception Address Name, Reception Address Name information"
+    },
+    "reception_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reception State, Reception Address State, Reception Address State information"
+    },
+    "reception_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reception Address, Reception Address Street, Reception Address Street information"
+    },
+    "reception_addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reception Address 2, Reception Address Street2, Reception Address Street2 information"
+    },
+    "reception_addressZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reception Zip, Reception Postal Code, Reception Address Postal Code"
+    },
+    "reception_estimatedAttendees": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reception Estimated Attendees, Reception Estimated Attendees information, Reception Estimated Attendees details"
+    },
+    "reception_notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reception Notes, Reception Notes information, Reception Notes details"
+    },
+    "religion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Religion, Deceased Person's Religion, Religion for Deceased Person"
+    },
+    "religionChurchAfiiliation_addressName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Church Affiliations, Religion Church Afiiliation Address Name, Religion Church Afiiliation Address Name information"
+    },
+    "religionChurchAfiiliation_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Church Address, Religion Church Afiiliation Address Street, Religion Church Afiiliation Address Street information"
+    },
+    "religionChurchAfiiliation_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Church Phone Number, Church Telephone Number, Religion Church Afiiliation Phone"
+    },
+    "religionClergyName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Clergy Name, Religion Clergy Name, Religion Clergy Name information"
+    },
+    "removal_directorName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name of Director Notified, Removal Director Name, Removal Director Name information"
+    },
+    "removal_firstCallDirectorNotified": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Funeral Director Notified, Removal First Call Director Notified, Removal First Call Director Notified information"
+    },
+    "removal_firstCallStaff": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Staff who received the call, Removal First Call Staff, Removal First Call Staff information"
+    },
+    "removal_firstCallTime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Time they received the call, Removal First Call Time, Removal First Call Time information"
+    },
+    "removal_staffCalled": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Staff called to make removal, Removal Staff Called, Removal Staff Called information"
+    },
+    "removal_staffCalledTime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Time called to make removal, Removal Staff Called Time, Removal Staff Called Time information"
+    },
+    "reportingDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reporting Date, Reporting Date information, Reporting Date details",
+      "extend:type": "date"
+    },
+    "roles": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Roles, Roles information, Roles details"
+    },
+    "salesTaxRate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sales Tax Rate, Sales Tax Rate information, Sales Tax Rate details"
+    },
+    "scars": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Scars, Deceased Person's Scars, Scars for Deceased Person"
+    },
+    "secondaryDirector": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Secondary Funeral Director, Secondary Director, Secondary Director information"
+    },
+    "serviceAccompanist": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Service Accompanist, Service Accompanist information, Service Accompanist details"
+    },
+    "serviceClergy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Service Clergy, Service Clergy information, Service Clergy details"
+    },
+    "serviceClergyPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Minister's Phone, Minister's Telephone, Telephone for Minister"
+    },
+    "serviceNotes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Service Service Notes, Service Notes, Service Notes information"
+    },
+    "serviceOtherMusicians": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Service Other Musicians, Service Other Musicians information, Service Other Musicians details"
+    },
+    "serviceReservedSeating": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reserved Seating, Service Reserved Seating, Service Reserved Seating information"
+    },
+    "serviceSoloist": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Service Soloist, Service Soloist information, Service Soloist details"
+    },
+    "serviceUshers": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Service Ushers, Service Ushers information, Service Ushers details"
+    },
+    "sex": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Sex, Deceased Person's Sex, Sex for Deceased Person"
+    },
+    "shipArrivalAirline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Arrival Airline, Ship Arrival Airline, Ship Arrival Airline information"
+    },
+    "shipArrivalAirport": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Arrival Airport, Ship Arrival Airport, Ship Arrival Airport information"
+    },
+    "shipArrivalDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Arrival Date, Ship Arrival Date, Ship Arrival Date information",
+      "extend:type": "date"
+    },
+    "shipArrivalFlight": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Arrival Flight Number, Ship Arrival Flight, Ship Arrival Flight information"
+    },
+    "shipArrivalTime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Arrival Time, Ship Arrival Time, Ship Arrival Time information"
+    },
+    "shipDepartureAirline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Departure Airline, Ship Departure Airline, Ship Departure Airline information"
+    },
+    "shipDepartureAirport": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Departure Airport, Ship Departure Airport, Ship Departure Airport information"
+    },
+    "shipDepartureDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Departure Date, Ship Departure Date, Ship Departure Date information",
+      "extend:type": "date"
+    },
+    "shipDepartureFlight": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Departure Flight Number, Ship Departure Flight, Ship Departure Flight information"
+    },
+    "shipDepartureTime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Departure Time, Ship Departure Time, Ship Departure Time information"
+    },
+    "shipFromEmail": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship From Contact Email, Ship From Contact Email Address, Ship From Email"
+    },
+    "shipFromFuneralHome_addressName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship From Funeral Home, Ship From Funeral Home Address Name, Ship From Funeral Home Address Name information"
+    },
+    "shipFromName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship From Contact Name, Ship From Name, Ship From Name information"
+    },
+    "shipFromPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship From Contact Phone, Ship From Contact Telephone, Ship From Phone"
+    },
+    "shipIn": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship In, Ship in, Ship in information"
+    },
+    "shipOut": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship Out, Ship Out information, Ship Out details"
+    },
+    "shipToEmail": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship To Contact Email, Ship To Contact Email Address, Ship to Email"
+    },
+    "shipToFuneralHome_addressName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship To Funeral Home, Ship to Funeral Home Address Name, Ship to Funeral Home Address Name information"
+    },
+    "shipToName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship To Contact Name, Ship to Name, Ship to Name information"
+    },
+    "shipToPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship To Contact Phone, Ship To Contact Telephone, Ship to Phone"
+    },
+    "siblingOf": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sibling Of, Sibling of, Sibling of information"
+    },
+    "skinColor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Skin Color, Deceased Person's Skin Color, Skin Color for Deceased Person"
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Source of Case, Source, Source information"
+    },
+    "someoneElseOrSelf": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Someone Else or Self, Someone Else Or Self, Someone Else Or Self information"
+    },
+    "spouse_addressCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's City, City for Spouse, Spouse Address City"
+    },
+    "spouse_addressState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's State, State for Spouse, Spouse Address State"
+    },
+    "spouse_addressStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Address, Address for Spouse, Spouse Address Street"
+    },
+    "spouse_addressStreet2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Address 2, Address 2 for Spouse, Spouse Address Street2"
+    },
+    "spouse_addressZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Zip, Spouse's Postal Code, Postal Code for Spouse"
+    },
+    "spouse_cellPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Cell phone, Cell phone for Spouse, Spouse Cell Phone"
+    },
+    "spouse_dateOfDeath": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Date of Death, Date of Death for Spouse, Spouse Date of Death"
+    },
+    "spouse_deceased": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse is Deceased, Spouse Deceased, Spouse Deceased information"
+    },
+    "spouse_email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Email, Spouse's Email Address, Email Address for Spouse"
+    },
+    "spouse_marriageDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Marriage Date, Spouse Marriage Date, Spouse Marriage Date information",
+      "extend:type": "date"
+    },
+    "spouse_marriagePlace": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Marriage Place, Spouse Marriage Place, Spouse Marriage Place information"
+    },
+    "spouse_marriageYears": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Marriage Years, Spouse Marriage Years, Spouse Marriage Years information"
+    },
+    "spouse_NameFirst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse First Name, Spouse Given Name, Spouse First Name information"
+    },
+    "spouse_NameLast": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Last Name, Spouse's Surname, Surname for Spouse"
+    },
+    "spouse_NameMaiden": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Maiden Name, Maiden Name for Spouse, Spouse Maiden Name"
+    },
+    "spouse_NameMiddle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Middle Name, Middle Name for Spouse, Spouse Middle Name"
+    },
+    "spouse_NameSuffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Suffix, Suffix for Spouse, Spouse Suffix Name"
+    },
+    "spouse_nok": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse Is Next of Kin, Spouse Next of Kin, Spouse Next of Kin information"
+    },
+    "spouse_sameAsDecedentAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse Same as Decedent's Address, Spouse Same as Deceased Person's Address, Address for Spouse Same as Deceased Person"
+    },
+    "spouse_veteran": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse is Veteran, Spouse Veteran, Spouse Veteran information"
+    },
+    "ssn": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's SSN, Deceased Person's SSN, SSN for Deceased Person"
+    },
+    "suffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Suffix, Deceased Person's Suffix, Suffix for Deceased Person"
+    },
+    "sync": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sync Statuses, Sync, Sync information"
+    },
+    "tahara": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Would you like to request a Tahara performed by our Hevra Kadisha?, Tahara, Tahara information"
+    },
+    "tattoos": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Tattoos, Deceased Person's Tattoos, Tattoos for Deceased Person"
+    },
+    "timeOfDeath": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Time of Death, Time of Death information, Time of Death details"
+    },
+    "sunAtDeath": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sun at Death, Sun At Death, Sun At Death information"
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Title, Deceased Person's Title, Title for Deceased Person"
+    },
+    "urnName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Selected Urn Name/Model, Urn Name, Urn Name information"
+    },
+    "urnOrderInfo": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Urn Order Information, Urn Order Info, Urn Order Info information"
+    },
+    "usArmedForces": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Veteran/US Armed Forces, Us Armed Forces, Us Armed Forces information"
+    },
+    "usesFinancialAssistance": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Uses Financial Assistance, Uses Financial Assistance information, Uses Financial Assistance details"
+    },
+    "vaultName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Selected Vault Name/Model, Vault Name, Vault Name information"
+    },
+    "vaultOrderInfo": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Vault Order Information, Vault Order Info, Vault Order Info information"
+    },
+    "vaultRequired": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Vault Required, Vault Required information, Vault Required details"
+    },
+    "vaultReason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Vault Reason, Vault Reason information, Vault Reason details"
+    },
+    "vetWars": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Vet (War), Vet Wars, Vet Wars information"
+    },
+    "visitationNights__c": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "How many nights would you like to have a Visitation. One or two?, Visitation Nights C, Visitation Nights C information"
+    },
+    "wasEmbalmed": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Was Decedent Embalmed?, Was Deceased Person Embalmed?, Was Embalmed"
+    },
+    "weight": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Weight, Deceased Person's Weight, Weight for Deceased Person"
+    },
+    "weightEstimate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Weight Estimate, Weight Estimate information, Weight Estimate details"
+    },
+    "whereAreThey": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Where are they?, Where Are They, Where Are They information"
+    },
+    "whereAreTheyDetails": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Where is decedent being held?, Where Are They Details, Where Are They Details information"
+    },
+    "whereAreTheyIfHospital": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What kind of hospital?, Where Are They If Hospital, Where Are They If Hospital information"
+    },
+    "whereAreTheyOther": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Other (please specify), Where Are They Other, Where Are They Other information"
+    },
+    "emptyArray": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns an empty array, an empty array, Empty Array"
+    },
+    "heightFeetAndInches": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns Height in Feet and Inches, Height in Feet and Inches, Height Feet and Inches"
+    },
+    "timeOfDeathAmPm": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns Time of Death in AM/PM format, Time of Death in AM/PM format, Time of Death Am Pm"
+    },
+    "dateOfFirstService": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns Date of first service, Date of first service, Date of First Service",
+      "extend:type": "date"
+    },
+    "dateOfLastService": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns Date of last service, Date of last service, Date of Last Service",
+      "extend:type": "date"
+    },
+    "nok": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "NOK (Next of Kin) map: name, email, phone, address, relationship, Next of Kin (Next of Kin) map: name, email, phone, address, relationship, Next of Kin"
+    },
+    "dispositionSimplified": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Simplified Disposition (Burial, Cremation, etc.), Disposition Simplified, Disposition Simplified information"
+    },
+    "dispositionPlaceName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Disposition Place Name: Either the Crematory Name or Cemetery Name, Disposition Place Name, Disposition Place Name information"
+    },
+    "dispositionPlaceCityState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Disposition Place City and State, Disposition Place City State, Disposition Place City State information"
+    },
+    "dispositionPlaceFullAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Disposition Place Full Address, Disposition Place Full Address information, Disposition Place Full Address details"
+    },
+    "dispositionPlaceCityStateZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Disposition Place City, State, and Zip, Disposition Place City, State, and Postal Code, Disposition Place City State Postal Code"
+    },
+    "ageAsOfToday": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the age of the decedent as of today, the age of the decedent as of today, Age as of Today"
+    },
+    "firstNameAndMiddleName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First name and middle name, First Name and Middle Name, First Name and Middle Name information"
+    },
+    "firstNameAndMiddleInitial": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First Name and Middle Initial, Given Name and Middle Initial, First Name and Middle Initial information"
+    },
+    "burialDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of Burial, Burial Date, Burial Date information",
+      "extend:type": "date"
+    },
+    "middleInitial": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Middle Initial, Middle Initial information, Middle Initial details"
+    },
+    "lastFirstMiddle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's name in the format 'Last, First Middle', Deceased Person's name in the format 'Last, First Middle', name in the format 'Last, First Middle' for Deceased Person"
+    },
+    "lastNameWithTitle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Last Name with Title, Deceased Person's Surname with Title, Surname with Title for Deceased Person"
+    },
+    "fullName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Full Name, Deceased Person's Complete Name, Complete Name for Deceased Person"
+    },
+    "fullNameAtBirth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Full Name at Birth, Deceased Person's Complete Name at Birth, Complete Name at Birth for Deceased Person"
+    },
+    "fullNameWithSuffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Full Name with Suffix, Deceased Person's Complete Name with Suffix, Complete Name with Suffix for Deceased Person"
+    },
+    "fullNameWithTitle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Full Name with Title, Deceased Person's Complete Name with Title, Complete Name with Title for Deceased Person"
+    },
+    "fullNameWithMaiden": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Full Name with Maiden Name, Deceased Person's Complete Name with Maiden Name, Complete Name with Maiden Name for Deceased Person"
+    },
+    "decedentAddressStreetCombined": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Address Street Combined (Street, Street 2), Deceased Person's Address Street Combined (Street, Street 2), Address Street Combined (Street, Street 2) for Deceased Person"
+    },
+    "lastNameAtBirth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Last Name at Birth, Deceased Person's Surname at Birth, Surname at Birth for Deceased Person"
+    },
+    "addressFull": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Full Address (Street, Street 2, City, State, Zip), Deceased Person's Full Address (Street, Street 2, City, State, Postal Code), Full Address (Street, Street 2, City, State, Postal Code) for Deceased Person"
+    },
+    "addressCityStateZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's City, State, and Zip, Deceased Person's City, State, and Postal Code, City, State, and Postal Code for Deceased Person"
+    },
+    "hasAnyImplants": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Returns true if the decedent has any implants, true if the decedent has any implants, Has Any Implants"
+    },
+    "birthToDeathDateLong": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Birth Date to Death Date Long, Birth to Death Date Long, Birth to Death Date Long information"
+    },
+    "last4Ssn": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Decedent's Last 4 SSN, Deceased Person's Last 4 SSN, Last 4 SSN for Deceased Person"
+    },
+    "servicesWithBodyBeforeCremation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns services with the body before cremation, services with the body before cremation, Services with Body Before Cremation"
+    },
+    "hasServices": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Returns if the plan has any services, if the plan has any services, Has Services"
+    },
+    "hasServicesWithBodyBeforeCremation": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether there are services with the body before cremation, Has Services with Body Before Cremation, Has Services with Body Before Cremation information"
+    },
+    "arrangingDirectorLastFirst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "LastName, FirstName, Arranging Director Last First, Arranging Director Last First information"
+    },
+    "spouse_survivingFullName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Full Name if surviving, Spouse's Complete Name if surviving, Complete Name if surviving for Spouse"
+    },
+    "spouse_fullNameNoMaiden": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Full Name without Maiden Name, Spouse's Complete Name without Maiden Name, Complete Name without Maiden Name for Spouse"
+    },
+    "spouse_fullNameWithMaiden": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Full Name with Maiden Name, Spouse's Complete Name with Maiden Name, Complete Name with Maiden Name for Spouse"
+    },
+    "spouse_firstNameAndMiddleInitial": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's First Name and Middle Initial, Spouse's Given Name and Middle Initial, Given Name and Middle Initial for Spouse"
+    },
+    "main_relationshipInverse": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's Relationship Inverse, Primary Contact's Relationship Inverse, Relationship Inverse for Primary Contact"
+    },
+    "main_fullName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's Full Name, Authorized Agent's Full Name, Primary Contact's Complete Name"
+    },
+    "main_fullNameWithMaiden": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's Full Name with Maiden Name, Primary Contact's Complete Name with Maiden Name, Complete Name with Maiden Name for Primary Contact"
+    },
+    "main_lastFirstMiddle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's Last, First Middle, Primary Contact's Last, First Middle, Last, First Middle for Primary Contact"
+    },
+    "main_firstNameAndMiddleInitial": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's First Name and Middle Initial, Primary Contact's Given Name and Middle Initial, Given Name and Middle Initial for Primary Contact"
+    },
+    "main_fullNameWithTitle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's Full Name with Title, Primary Contact's Complete Name with Title, Complete Name with Title for Primary Contact"
+    },
+    "main_lastNameWithTitle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's Last Name with Title, Primary Contact's Surname with Title, Surname with Title for Primary Contact"
+    },
+    "main_phoneParts": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's Phone Number Parts, e.g. ['800', '555', '1234'], Primary Contact's Telephone Number Parts, e.g. ['800', '555', '1234'], Telephone Number Parts, e.g. ['800', '555', '1234'] for Primary Contact"
+    },
+    "main_spouseNokOrOther": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's Relationship to Spouse/NOK/Common-law/Authorized/POA/MPOA/Other, Primary Contact's Relationship to Spouse/Next of Kin/Common-law/Authorized/POA/MPOA/Other, Relationship to Spouse/Next of Kin/Common-law/Authorized/POA/MPOA/Other for Primary Contact"
+    },
+    "main_nokExecutorPoaOrOther": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's Relationship to NOK/Executor/POA/MPOA/Other, Primary Contact's Relationship to Next of Kin/Executor/POA/MPOA/Other, Relationship to Next of Kin/Executor/POA/MPOA/Other for Primary Contact"
+    },
+    "main_otherRelationship": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's Relationship if not Spouse, NOK, or POA, Primary Contact's Relationship if not Spouse, Next of Kin, or POA, Relationship if not Spouse, Next of Kin, or POA for Primary Contact"
+    },
+    "spouse_addressStreetCombined": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Address Street Combined (Street, Street 2), Address Street Combined (Street, Street 2) for Spouse, Spouse Address Street Combined"
+    },
+    "spouse_cityStateZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's City, State, and Zip, Spouse's City, State, and Postal Code, City, State, and Postal Code for Spouse"
+    },
+    "spouse_fullAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse's Full Address, Full Address for Spouse, Spouse Full Address"
+    },
+    "main_addressStreetCombined": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's Address Street Combined (Street, Street 2), Primary Contact's Address Street Combined (Street, Street 2), Address Street Combined (Street, Street 2) for Primary Contact"
+    },
+    "main_cityState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's City and State, Primary Contact's City and State, City and State for Primary Contact"
+    },
+    "main_cityStateZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's City, State, and Zip, Primary Contact's City, State, and Postal Code, City, State, and Postal Code for Primary Contact"
+    },
+    "main_fullAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Contact's Full Address, Primary Contact's Full Address, Full Address for Primary Contact"
+    },
+    "insurance_addressStreetCombined": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurance Address Street Combined (Street, Street 2), Insurance Address Street Combined, Insurance Address Street Combined information"
+    },
+    "insurance_cityStateZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurance City, State, and Zip, Insurance City, State, and Postal Code, Insurance City State Postal Code"
+    },
+    "insurance_fullAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurance Full Address, Insurance Full Address information, Insurance Full Address details"
+    },
+    "billTo_fullAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Bill To Full Address, Bill to Full Address, Bill to Full Address information"
+    },
+    "birth_fullPlace": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Birthplace City and State, Birth Full Place, Birth Full Place information"
+    },
+    "birth_fullPlaceWithCountry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Birthplace City, State, and Country, Birth Full Place with Country, Birth Full Place with Country information"
+    },
+    "death_fullPlace": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Death Place City and State, Death Full Place, Death Full Place information"
+    },
+    "fathers_fullName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Father's Full Name, Father's Complete Name, Complete Name for Father"
+    },
+    "fathers_lastFirstMiddle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Father's Last, First Middle, Last, First Middle for Father, Fathers Last First Middle"
+    },
+    "mothers_lastFirstMiddle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's Last, First Middle, Last, First Middle for Mother, Mothers Last First Middle"
+    },
+    "mothers_maidenFirstMiddle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's Maiden, First Middle, Maiden, First Middle for Mother, Mothers Maiden First Middle"
+    },
+    "mothers_fullNameNoMaiden": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's Full Name without Maiden Name, Mother's Complete Name without Maiden Name, Complete Name without Maiden Name for Mother"
+    },
+    "mothers_fullNameWithMaiden": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's Full Name with Maiden Name, Mother's Complete Name with Maiden Name, Complete Name with Maiden Name for Mother"
+    },
+    "pickup_nameOrWhereTheyAre": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pickup Name or Where They Are, Pickup Name Or Where They Are, Pickup Name Or Where They Are information"
+    },
+    "pickup_nameOrFullAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pickup Name or Full Address, Pickup Name Or Full Address, Pickup Name Or Full Address information"
+    },
+    "pickup_fullAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pickup Full Address, Pickup Full Address information, Pickup Full Address details"
+    },
+    "pickup_nameOrCityState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pickup Name or City and State, Pickup Name Or City State, Pickup Name Or City State information"
+    },
+    "pickup_nameOrStreetCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pickup Name or Street and City, Pickup Name Or Street City, Pickup Name Or Street City information"
+    },
+    "pickup_nameOrStreetCityState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pickup Name or Street, City, and State, Pickup Name Or Street City State, Pickup Name Or Street City State information"
+    },
+    "pickup_nameOrStreetCombined": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pickup Name or Street Combined (Street, Street 2), Pickup Name Or Street Combined, Pickup Name Or Street Combined information"
+    },
+    "pickup_nameOrStreetCombinedAndZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pickup Name or Street Combined with Zip, Pickup Name or Street Combined with Postal Code, Pickup Name Or Street Combined and Postal Code"
+    },
+    "certifyingPhysician_fullAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician Full Address, Certifying Physician Full Address information, Certifying Physician Full Address details"
+    },
+    "certifyingPhysician_nameAndFullAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician Name and Full Address, Certifying Physician Name and Full Address information, Certifying Physician Name and Full Address details"
+    },
+    "certifyingPhysician_addressStreetCombined": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician Address Street Combined (Street, Street 2), Certifying Physician Address Street Combined, Certifying Physician Address Street Combined information"
+    },
+    "certifyingPhysician_cityStateZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certifying Physician City, State, and Zip, Certifying Physician City, State, and Postal Code, Certifying Physician City State Postal Code"
+    },
+    "allFamilyMembers": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "An array of all family members, All Family Members, All Family Members information"
+    },
+    "deceasedFamilyMembers": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "An array of all deceased family members, Deceased Family Members, Deceased Family Members information"
+    },
+    "survivorFamilyMembers": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "An array of all surviving family members, Survivor Family Members, Survivor Family Members information"
+    },
+    "main_isFamilyMember": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Whether the Main Contact’s relationship is a family member, Whether the Primary Contact’s relationship is a family member, Main Contact Is Family Member"
+    },
+    "hasSpouse": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Returns if the Vital plan has a spouse, if the Vital plan has a spouse, Has Spouse"
+    },
+    "hasChildren": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Returns if the Vital plan has children, if the Vital plan has children, Has Children"
+    },
+    "children": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "An array of children, Children, Children information"
+    },
+    "countOfChildren": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the number of children, the number of children, Count of Children"
+    },
+    "childrenNames": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the names of the children, the names of the children, Children Names"
+    },
+    "hasParentsAlive": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Returns if the Vital plan has parents alive, if the Vital plan has parents alive, Has Parents Alive"
+    },
+    "countOfParentsAlive": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the number of parents alive, the number of parents alive, Count of Parents Alive"
+    },
+    "parentsAliveNames": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the names of the parents alive, the names of the parents alive, Parents Alive Names"
+    },
+    "hasSiblings": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Returns if the Vital plan has siblings, if the Vital plan has siblings, Has Siblings"
+    },
+    "siblings": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "An array of siblings, Siblings, Siblings information"
+    },
+    "countOfSiblings": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the number of siblings, the number of siblings, Count of Siblings"
+    },
+    "siblingNames": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the names of the siblings, the names of the siblings, Sibling Names"
+    },
+    "authorizingRelationship": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Authorizing Relationship: Spouse, Child, Parent, Sibling, Authorizing Relationship, Authorizing Relationship information"
+    },
+    "sons": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "An array of sons, Sons, Sons information"
+    },
+    "daughters": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "An array of daughters, Daughters, Daughters information"
+    },
+    "brothers": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "An array of brothers, Brothers, Brothers information"
+    },
+    "sisters": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "An array of sisters, Sisters, Sisters information"
+    },
+    "niecesAndNephews": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "An array of nieces and nephews, Nieces and Nephews, Nieces and Nephews information"
+    },
+    "namesOfSons": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the names of the sons, the names of the sons, Names of Sons"
+    },
+    "namesOfDaughters": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the names of the daughters, the names of the daughters, Names of Daughters"
+    },
+    "namesOfBrothers": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the names of the brothers, the names of the brothers, Names of Brothers"
+    },
+    "namesOfSisters": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the names of the sisters, the names of the sisters, Names of Sisters"
+    },
+    "namesOfNiecesAndNephews": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the names of the nieces and nephews, the names of the nieces and nephews, Names of Nieces and Nephews"
+    },
+    "namesOfDeceasedFamilyMembers": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Returns the names of the deceased family members, the names of the deceased family members, Names of Deceased Family Members"
+    },
+    "dispositionPlaceCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Disposition Place City, Disposition Place City information, Disposition Place City details"
+    },
+    "dispositionPlaceState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Disposition Place State, Disposition Place State information, Disposition Place State details"
+    },
+    "dispositionPlaceZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Disposition Place Zip, Disposition Place Postal Code, Disposition Place Postal Code information"
+    },
+    "dispositionPlaceCounty": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Disposition Place County, Disposition Place County information, Disposition Place County details"
+    },
+    "dispositionPlaceCountry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Disposition Place Country, Disposition Place Country information, Disposition Place Country details"
+    },
+    "printedOrFullName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Printed or Full Name, Printed or Complete Name, Printed Or Full Name"
+    },
+    "informant_fullName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant Full Name, Informant Complete Name, Informant Full Name information"
+    },
+    "informant_fullAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant Full Address, Informant Full Address information, Informant Full Address details"
+    },
+    "death_stateAbbreviation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Death State Abbreviation, Death State Abbreviation information, Death State Abbreviation details"
+    },
+    "death_county": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Death County, Death County information, Death County details"
+    },
+    "totalDcCopies": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Total DC Copies, Total Dc Copies, Total Dc Copies information"
+    },
+    "totalAgeMonths": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Total Age in Months, Total Age Months, Total Age Months information"
+    },
+    "totalAgeDays": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Total Age in Days, Total Age Days, Total Age Days information"
+    },
+    "parentsAliveNamesLines": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Parents Alive Names Lines, Parents Alive Names Lines information, Parents Alive Names Lines details"
+    },
+    "grandchildren": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Grandchildren, Grandchildren information, Grandchildren details"
+    },
+    "namesOfGrandchildren": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Names of Grandchildren, Names of Grandchildren information, Names of Grandchildren details"
+    },
+    "greatGrandchildren": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Great Grandchildren, Great Grandchildren information, Great Grandchildren details"
+    },
+    "namesOfGreatGrandchildren": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Names of Great Grandchildren, Names of Great Grandchildren information, Names of Great Grandchildren details"
+    },
+    "clearCache": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Function to clear the cache, Clear Cache, Clear Cache information"
+    },
+    "eventsByType": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Events by Type (map), Events By Type, Events By Type information"
+    },
+    "firstCeremony": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First Ceremony Event (object), First Ceremony, First Ceremony information"
+    },
+    "firstCeremonyDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First Ceremony Date, First Ceremony Date information, First Ceremony Date details",
+      "extend:type": "date"
+    },
+    "firstCeremonyTime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First Ceremony Time, First Ceremony Time information, First Ceremony Time details"
+    },
+    "firstCeremonyLocation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First Ceremony Location, First Ceremony Location information, First Ceremony Location details"
+    },
+    "Spouse": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Spouse (object), Spouse, Spouse information"
+    },
+    "Father": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Father (object), Father, Father information"
+    },
+    "Mother": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother (object), Mother, Mother information"
+    },
+    "NOK": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "NOK (object), Next of Kin (object), Next of Kin"
+    },
+    "SecondaryNOK": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Secondary NOK (array), Secondary Next of Kin (array), Secondary Next of Kin"
+    },
+    "NOK2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "NOK2 (object), NOK2, NOK2 information"
+    },
+    "NOK3": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "NOK3 (object), NOK3, NOK3 information"
+    },
+    "NOK4": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "NOK4 (object), NOK4, NOK4 information"
+    },
+    "NOK5": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "NOK5 (object), NOK5, NOK5 information"
+    },
+    "NOK6": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "NOK6 (object), NOK6, NOK6 information"
+    },
+    "NOK7": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "NOK7 (object), NOK7, NOK7 information"
+    },
+    "DCRecipient": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DC Recipient (object), DCRecipient, DCRecipient information"
+    },
+    "PrimaryPurchaser": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Purchaser (object), Primary Purchaser, Primary Purchaser information"
+    },
+    "PrimaryPurchaserOrMainContact": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Purchaser or Main Contact, Primary Purchaser or Primary Contact, Primary Purchaser Or Main Contact Contact"
+    },
+    "Informant": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Informant (object), Informant, Informant information"
+    },
+    "cremains_addressStreetCombined": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremains Address Street Combined (Street, Street 2), Cremains Address Street Combined, Cremains Address Street Combined information"
+    },
+    "cremains_cityStateZip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremains City, State, and Zip, Cremains City, State, and Postal Code, Cremains City State Postal Code"
+    },
+    "cremains_fullAddress": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cremains Full Address, Cremains Full Address information, Cremains Full Address details"
+    },
+    "getFamilyFromPerspective": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Get Family From Perspective, Get Family From Perspective information, Get Family From Perspective details"
+    },
+    "firstCeremonyDateAndTime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First Ceremony Date and Time, First Ceremony Date and Time information, First Ceremony Date and Time details"
+    },
+    "hasServicesOnWeekend": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Has Services on Weekend, Has Services on Weekend information, Has Services on Weekend details"
+    },
+    "isOnlinePlannerCase": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Is Online Planner Case, Is Online Planner Case information, Is Online Planner Case details"
+    },
+    "isOnlinePlannerCaseOrHasServicesOnWeekend": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Is Online Planner Case or Has Services on Weekend, Is Online Planner Case Or Has Services on Weekend, Is Online Planner Case Or Has Services on Weekend information"
+    },
+    "main_legalRoles": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Legal Roles (like Estate Trustee), Main Contact Legal Roles, Main Contact Legal Roles information"
+    },
+    "main_relationshipAndLegalRoles": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Main Relationship and Legal Roles, Main Contact Relationship and Legal Roles, Main Contact Relationship and Legal Roles information"
+    },
+    "mothers_firstMiddleMaiden": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mother's First Middle Maiden, First Middle Maiden for Mother, Mothers First Middle Maiden"
+    },
+    "authorizingApproval": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Authorizing Approval, Authorizing Approval information, Authorizing Approval details"
+    }
+  },
+  "required": [
+    "caseId",
+    "convertedCaseId",
+    "creator",
+    "preneedCaseId",
+    "convertedAt",
+    "additionalFamily",
+    "addl_addressCity",
+    "addl_addressState",
+    "addl_addressStreet",
+    "addl_addressStreet2",
+    "addl_addressZip",
+    "addl_CellPhone",
+    "addl_Deceased",
+    "addl_Email",
+    "addl_NameFirst",
+    "addl_NameLast",
+    "addl_NameMiddle",
+    "addl_nok",
+    "addl_Relationship",
+    "addl_Veteran",
+    "addressCity",
+    "addressCounty",
+    "addressCountry",
+    "addressIsWithinLimits",
+    "addressState",
+    "addressStreet",
+    "addressStreet2",
+    "addressZip",
+    "aftercareCompleted",
+    "aftercareDate",
+    "age",
+    "ageDays",
+    "ageHours",
+    "ageMinutes",
+    "ageMonths",
+    "alerts",
+    "anatomicalGift",
+    "arrangingDirector",
+    "arrangingDirectorId",
+    "arrangingDirectorLicenseNumber",
+    "arrangingDirectorLicenseNumberPreneed",
+    "birth_addressCity",
+    "birth_addressCountry",
+    "birth_addressCounty",
+    "birth_addressState",
+    "birthDate",
+    "caseNumber",
+    "caseNumberNumeric",
+    "caseType",
+    "clientType",
+    "casketColor",
+    "casketModel",
+    "casketOrderInfo",
+    "casketSupplier",
+    "causeOfDeath",
+    "causeOfDeathContagious",
+    "causeOfDeathInfectious",
+    "cellPhone",
+    "cemetery_addressCity",
+    "cemetery_addressCounty",
+    "cemetery_addressName",
+    "cemetery_addressState",
+    "cemetery_addressStreet",
+    "cemetery_addressStreet2",
+    "cemetery_addressZip",
+    "cemetery_distanceFromFuneralHomeLocation",
+    "cemeteryArrivalTime",
+    "cemeteryBlock",
+    "cemeteryContactName",
+    "cemeteryGrave",
+    "cemeteryLot",
+    "cemeteryMausoleum",
+    "cemeteryPhone",
+    "cemeterySection",
+    "certifyingPhysician",
+    "certifyingPhysician_addressCity",
+    "certifyingPhysician_addressName",
+    "certifyingPhysician_addressState",
+    "certifyingPhysician_addressStreet",
+    "certifyingPhysician_addressStreet2",
+    "certifyingPhysician_addressZip",
+    "certifyingPhysician_cellPhone",
+    "certifyingPhysician_fax",
+    "certifyingPhysicianLicenseNumber",
+    "certifyingPhysicianTitle",
+    "certifyingPhysicianType",
+    "certifyingWasCoronerContacted",
+    "citizenshipCountry",
+    "citizenshipUS",
+    "conditionofdecedent",
+    "contractDate",
+    "contractSignedDate",
+    "countyFunding",
+    "cremationAuthorized",
+    "cremationAuthorizedBy",
+    "cremationAuthorizedTimestamp",
+    "cremainsStorageEndDate",
+    "cremainsStorageStartDate",
+    "cremains_addressContactName",
+    "cremains_addressContactRelationship",
+    "cremains_addressCity",
+    "cremains_addressCounty",
+    "cremains_addressName",
+    "cremains_addressState",
+    "cremains_addressStreet",
+    "cremains_addressStreet2",
+    "cremains_addressZip",
+    "crematory_addressCity",
+    "crematory_addressName",
+    "crematory_addressState",
+    "crematory_addressStreet",
+    "crematory_addressStreet2",
+    "crematory_addressZip",
+    "dateOfDeath",
+    "dodJYear",
+    "dodJMonth",
+    "dodJDay",
+    "dateOfDisposition",
+    "dcApprovedByFamily",
+    "dcCompByFh",
+    "dcCopies",
+    "dcCopiesTemporary",
+    "dcCopiesAttorney",
+    "dcDoctorSigned",
+    "dcOkToCremate",
+    "dcSentToDoctor",
+    "dcStateRegistrar",
+    "deceasedRelativeDod__c",
+    "deceasedRelativeName__c",
+    "demogEthnicity",
+    "demogHispanicOrigin",
+    "demogHispanicOriginOther",
+    "demogRace",
+    "demogAllRaces",
+    "disposition",
+    "donationUrl",
+    "dressing_cremationInstructions",
+    "dressing_hairDresserContactedBy",
+    "dressing_hairDresserName",
+    "dressing_hairNotes",
+    "dressing_instructions",
+    "dressing_itemsRemoved",
+    "email",
+    "embalmerLicenseNumber",
+    "embalmerName",
+    "embalmingReason",
+    "embalmingAuthorized",
+    "embalmingAuthorizedDate",
+    "embalmingAuthorizedTime",
+    "embalmingAuthorizingAgent",
+    "embalmingAuthorizingAgentRelationship",
+    "employer",
+    "fathersBirth_addressCity",
+    "fathersBirth_addressCountry",
+    "fathersBirth_addressCounty",
+    "fathersBirth_addressState",
+    "fathersBirthplace",
+    "fathersNamePrefix",
+    "fathersNameFirst",
+    "fathersNameLast",
+    "fathersNameMiddle",
+    "fathersNameSuffix",
+    "fathersPassing",
+    "followUpPreference",
+    "funeralDirector",
+    "funeralHomeLocation",
+    "funeralHomeLocationId",
+    "funeralType__c",
+    "grandparentOf",
+    "greatGrandparentOf",
+    "hairColor",
+    "hasAutopsyPerformed",
+    "hasInformedScattering",
+    "hasInsurancePolicy",
+    "hasObjectionScattering",
+    "hasOtherImplants",
+    "hasPacemaker",
+    "hasLegallyDesignatedIndividual",
+    "heightFeet",
+    "heightInches",
+    "highestEducation",
+    "hospice_addressName",
+    "hospice_contactName",
+    "hospice_contactPhone",
+    "implantedDevicesDescription",
+    "industry",
+    "insurance_addressCity",
+    "insurance_addressName",
+    "insurance_addressState",
+    "insurance_addressStreet",
+    "insurance_addressStreet2",
+    "insurance_addressZip",
+    "insurancePolicyNumber",
+    "insurancePolicyValue",
+    "internalComments",
+    "invoice",
+    "invoiceDate",
+    "isArchived",
+    "isLocked",
+    "isThereAWill",
+    "lastInvoiceDate",
+    "lunchEstimatedAttendance",
+    "lunchNotes",
+    "main_addressCity",
+    "main_addressState",
+    "main_addressStreet",
+    "main_addressStreet2",
+    "main_addressZip",
+    "main_authorizingAgentApproval",
+    "main_cellPhone",
+    "main_email",
+    "main_homePhone",
+    "main_idVerificationPhoto",
+    "noks_idVerificationPhoto",
+    "idVerifications",
+    "main_nameFirst",
+    "main_nameLast",
+    "main_nameMaiden",
+    "main_nameMiddle",
+    "main_nameSuffix",
+    "main_spouseNameFirst",
+    "main_nok",
+    "main_cellPhoneOkToText",
+    "main_relationship",
+    "main_roles",
+    "main_sameAsDecedentAddress",
+    "main_suffix",
+    "main_title",
+    "main_veteran",
+    "main_whyAreYouCompleting",
+    "main_ssn",
+    "informant_addressCity",
+    "informant_addressState",
+    "informant_addressStreet",
+    "informant_addressStreet2",
+    "informant_addressZip",
+    "informant_authorizingAgentApproval",
+    "informant_cellPhone",
+    "informant_email",
+    "informant_homePhone",
+    "informant_nameFirst",
+    "informant_nameLast",
+    "informant_nameMaiden",
+    "informant_nameMiddle",
+    "informant_nameSuffix",
+    "informant_spouseNameFirst",
+    "informant_isMainContact",
+    "informant_nok",
+    "informant_cellPhoneOkToText",
+    "informant_relationship",
+    "informant_roles",
+    "informant_sameAsDecedentAddress",
+    "informant_sameAsMainAddress",
+    "informant_suffix",
+    "informant_title",
+    "informant_veteran",
+    "informant_whyAreYouCompleting",
+    "informant_ssn",
+    "mannerOfDeath",
+    "martialStatus",
+    "memberships__c",
+    "memorialsName__c",
+    "militaryBranch",
+    "militaryConflicts",
+    "militaryDateEntered",
+    "militaryDateReleased",
+    "militaryDischargeType",
+    "militaryHonors",
+    "militaryServiceNumber",
+    "militaryVAFileNumber",
+    "mothersBirth_addressCity",
+    "mothersBirth_addressCountry",
+    "mothersBirth_addressCounty",
+    "mothersBirth_addressState",
+    "mothersBirthplace",
+    "mothersNamePrefix",
+    "mothersNameFirst",
+    "mothersNameLast",
+    "mothersNameMaiden",
+    "mothersNameMiddle",
+    "mothersNameSuffix",
+    "mothersPassing",
+    "namePrefix",
+    "nameAlias",
+    "nameFirst",
+    "nameHebrew",
+    "nameLast",
+    "nameSuffix",
+    "nameMaiden",
+    "nameMiddle",
+    "nameNick",
+    "namePrinted",
+    "nglAnotherLifeInsurance",
+    "nglAnotherLifeInsuranceBool",
+    "nglAnotherLifeInsuranceReplace",
+    "nglMultipayLife",
+    "nglPaymentMode",
+    "nglPlan",
+    "nglPrearrangedPlan",
+    "nglPrearrangedPlanHome",
+    "nglPrearrangedPlanHomeReplace",
+    "nglStatementOfHealth",
+    "nokSsn",
+    "notes",
+    "numberOfChildren",
+    "numberOfChildrenList",
+    "numberOfGrandChildren",
+    "numberOfGrandChildrenList",
+    "numberOfGreatGrandChildren",
+    "numberOfSiblingsList",
+    "occupation",
+    "organDonor",
+    "parentOf",
+    "peopleToNotify__c",
+    "pickup_addressCity",
+    "pickup_addressCounty",
+    "pickup_addressIsWithinLimits",
+    "pickup_addressName",
+    "pickup_addressState",
+    "pickup_addressStreet",
+    "pickup_addressStreet2",
+    "pickup_addressZip",
+    "pickup_contactFirstName",
+    "pickup_contactLastName",
+    "pickup_contactPhone",
+    "pickup_hasStairs",
+    "pickup_isFamilyPresent",
+    "pickup_isMedicalExaminerCase",
+    "pickup_isReady",
+    "pickup_locationWithinHome",
+    "pickup_medicalExaminerName",
+    "pickup_medicalExaminerPhone",
+    "pickup_policeOfficerName",
+    "pickup_policeOfficerPhone",
+    "pickup_requireAdditionalStaff",
+    "pickup_underHospice",
+    "pickup_distanceFromFuneralHomeLocation",
+    "plan",
+    "preplanFunded",
+    "primaryCarePhysician_addressCity",
+    "primaryCarePhysician_addressState",
+    "primaryCarePhysician_addressStreet",
+    "primaryCarePhysician_addressStreet2",
+    "primaryCarePhysician_fax",
+    "primaryCarePhysician_nameFirst",
+    "primaryCarePhysician_nameLast",
+    "primaryCarePhysician_phone",
+    "primaryPurchaseMethod",
+    "printedMaterialsNotes",
+    "reception_addressCity",
+    "reception_addressName",
+    "reception_addressState",
+    "reception_addressStreet",
+    "reception_addressStreet2",
+    "reception_addressZip",
+    "reception_estimatedAttendees",
+    "reception_notes",
+    "religion",
+    "religionChurchAfiiliation_addressName",
+    "religionChurchAfiiliation_addressStreet",
+    "religionChurchAfiiliation_phone",
+    "religionClergyName",
+    "removal_directorName",
+    "removal_firstCallDirectorNotified",
+    "removal_firstCallStaff",
+    "removal_firstCallTime",
+    "removal_staffCalled",
+    "removal_staffCalledTime",
+    "reportingDate",
+    "roles",
+    "salesTaxRate",
+    "scars",
+    "secondaryDirector",
+    "serviceAccompanist",
+    "serviceClergy",
+    "serviceClergyPhone",
+    "serviceNotes",
+    "serviceOtherMusicians",
+    "serviceReservedSeating",
+    "serviceSoloist",
+    "serviceUshers",
+    "sex",
+    "shipArrivalAirline",
+    "shipArrivalAirport",
+    "shipArrivalDate",
+    "shipArrivalFlight",
+    "shipArrivalTime",
+    "shipDepartureAirline",
+    "shipDepartureAirport",
+    "shipDepartureDate",
+    "shipDepartureFlight",
+    "shipDepartureTime",
+    "shipFromEmail",
+    "shipFromFuneralHome_addressName",
+    "shipFromName",
+    "shipFromPhone",
+    "shipIn",
+    "shipOut",
+    "shipToEmail",
+    "shipToFuneralHome_addressName",
+    "shipToName",
+    "shipToPhone",
+    "siblingOf",
+    "skinColor",
+    "source",
+    "someoneElseOrSelf",
+    "spouse_addressCity",
+    "spouse_addressState",
+    "spouse_addressStreet",
+    "spouse_addressStreet2",
+    "spouse_addressZip",
+    "spouse_cellPhone",
+    "spouse_dateOfDeath",
+    "spouse_deceased",
+    "spouse_email",
+    "spouse_marriageDate",
+    "spouse_marriagePlace",
+    "spouse_marriageYears",
+    "spouse_NameFirst",
+    "spouse_NameLast",
+    "spouse_NameMaiden",
+    "spouse_NameMiddle",
+    "spouse_NameSuffix",
+    "spouse_nok",
+    "spouse_sameAsDecedentAddress",
+    "spouse_veteran",
+    "ssn",
+    "suffix",
+    "sync",
+    "tahara",
+    "tattoos",
+    "timeOfDeath",
+    "sunAtDeath",
+    "title",
+    "urnName",
+    "urnOrderInfo",
+    "usArmedForces",
+    "usesFinancialAssistance",
+    "vaultName",
+    "vaultOrderInfo",
+    "vaultRequired",
+    "vaultReason",
+    "vetWars",
+    "visitationNights__c",
+    "wasEmbalmed",
+    "weight",
+    "weightEstimate",
+    "whereAreThey",
+    "whereAreTheyDetails",
+    "whereAreTheyIfHospital",
+    "whereAreTheyOther",
+    "emptyArray",
+    "heightFeetAndInches",
+    "timeOfDeathAmPm",
+    "dateOfFirstService",
+    "dateOfLastService",
+    "nok",
+    "dispositionSimplified",
+    "dispositionPlaceName",
+    "dispositionPlaceCityState",
+    "dispositionPlaceFullAddress",
+    "dispositionPlaceCityStateZip",
+    "ageAsOfToday",
+    "firstNameAndMiddleName",
+    "firstNameAndMiddleInitial",
+    "burialDate",
+    "middleInitial",
+    "lastFirstMiddle",
+    "lastNameWithTitle",
+    "fullName",
+    "fullNameAtBirth",
+    "fullNameWithSuffix",
+    "fullNameWithTitle",
+    "fullNameWithMaiden",
+    "decedentAddressStreetCombined",
+    "lastNameAtBirth",
+    "addressFull",
+    "addressCityStateZip",
+    "hasAnyImplants",
+    "birthToDeathDateLong",
+    "last4Ssn",
+    "servicesWithBodyBeforeCremation",
+    "hasServices",
+    "hasServicesWithBodyBeforeCremation",
+    "arrangingDirectorLastFirst",
+    "spouse_survivingFullName",
+    "spouse_fullNameNoMaiden",
+    "spouse_fullNameWithMaiden",
+    "spouse_firstNameAndMiddleInitial",
+    "main_relationshipInverse",
+    "main_fullName",
+    "main_fullNameWithMaiden",
+    "main_lastFirstMiddle",
+    "main_firstNameAndMiddleInitial",
+    "main_fullNameWithTitle",
+    "main_lastNameWithTitle",
+    "main_phoneParts",
+    "main_spouseNokOrOther",
+    "main_nokExecutorPoaOrOther",
+    "main_otherRelationship",
+    "spouse_addressStreetCombined",
+    "spouse_cityStateZip",
+    "spouse_fullAddress",
+    "main_addressStreetCombined",
+    "main_cityState",
+    "main_cityStateZip",
+    "main_fullAddress",
+    "insurance_addressStreetCombined",
+    "insurance_cityStateZip",
+    "insurance_fullAddress",
+    "billTo_fullAddress",
+    "birth_fullPlace",
+    "birth_fullPlaceWithCountry",
+    "death_fullPlace",
+    "fathers_fullName",
+    "fathers_lastFirstMiddle",
+    "mothers_lastFirstMiddle",
+    "mothers_maidenFirstMiddle",
+    "mothers_fullNameNoMaiden",
+    "mothers_fullNameWithMaiden",
+    "pickup_nameOrWhereTheyAre",
+    "pickup_nameOrFullAddress",
+    "pickup_fullAddress",
+    "pickup_nameOrCityState",
+    "pickup_nameOrStreetCity",
+    "pickup_nameOrStreetCityState",
+    "pickup_nameOrStreetCombined",
+    "pickup_nameOrStreetCombinedAndZip",
+    "certifyingPhysician_fullAddress",
+    "certifyingPhysician_nameAndFullAddress",
+    "certifyingPhysician_addressStreetCombined",
+    "certifyingPhysician_cityStateZip",
+    "allFamilyMembers",
+    "deceasedFamilyMembers",
+    "survivorFamilyMembers",
+    "main_isFamilyMember",
+    "hasSpouse",
+    "hasChildren",
+    "children",
+    "countOfChildren",
+    "childrenNames",
+    "hasParentsAlive",
+    "countOfParentsAlive",
+    "parentsAliveNames",
+    "hasSiblings",
+    "siblings",
+    "countOfSiblings",
+    "siblingNames",
+    "authorizingRelationship",
+    "sons",
+    "daughters",
+    "brothers",
+    "sisters",
+    "niecesAndNephews",
+    "namesOfSons",
+    "namesOfDaughters",
+    "namesOfBrothers",
+    "namesOfSisters",
+    "namesOfNiecesAndNephews",
+    "namesOfDeceasedFamilyMembers",
+    "dispositionPlaceCity",
+    "dispositionPlaceState",
+    "dispositionPlaceZip",
+    "dispositionPlaceCounty",
+    "dispositionPlaceCountry",
+    "printedOrFullName",
+    "informant_fullName",
+    "informant_fullAddress",
+    "death_stateAbbreviation",
+    "death_county",
+    "totalDcCopies",
+    "totalAgeMonths",
+    "totalAgeDays",
+    "parentsAliveNamesLines",
+    "grandchildren",
+    "namesOfGrandchildren",
+    "greatGrandchildren",
+    "namesOfGreatGrandchildren",
+    "clearCache",
+    "eventsByType",
+    "firstCeremony",
+    "firstCeremonyDate",
+    "firstCeremonyTime",
+    "firstCeremonyLocation",
+    "Spouse",
+    "Father",
+    "Mother",
+    "NOK",
+    "SecondaryNOK",
+    "NOK2",
+    "NOK3",
+    "NOK4",
+    "NOK5",
+    "NOK6",
+    "NOK7",
+    "DCRecipient",
+    "PrimaryPurchaser",
+    "PrimaryPurchaserOrMainContact",
+    "Informant",
+    "cremains_addressStreetCombined",
+    "cremains_cityStateZip",
+    "cremains_fullAddress",
+    "getFamilyFromPerspective",
+    "firstCeremonyDateAndTime",
+    "hasServicesOnWeekend",
+    "isOnlinePlannerCase",
+    "isOnlinePlannerCaseOrHasServicesOnWeekend",
+    "main_legalRoles",
+    "main_relationshipAndLegalRoles",
+    "mothers_firstMiddleMaiden",
+    "authorizingApproval"
+  ],
+  "additionalProperties": false
+}

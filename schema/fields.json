@@ -1,0 +1,1071 @@
+[
+  {
+    "name": "nameFirst",
+    "type": "text",
+    "label": "Their First Name",
+    "section": "Decedent's Name"
+  },
+  {
+    "name": "nameMiddle",
+    "type": "text",
+    "label": "Their Middle Name",
+    "section": "Decedent's Name"
+  },
+  {
+    "name": "nameLast",
+    "type": "text",
+    "label": "Their Last Name",
+    "section": "Decedent's Name"
+  },
+  {
+    "name": "nameMaiden",
+    "type": "text",
+    "label": "Their Maiden Name, if applicable",
+    "section": "Decedent's Name"
+  },
+  {
+    "name": "nameNick",
+    "type": "text",
+    "label": "Nickname / also known as",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "ssn",
+    "type": "text",
+    "label": "Social Security number",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "sex",
+    "type": "text",
+    "label": "Sex / Gender",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "demogRace",
+    "type": "text",
+    "label": "Race",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "birthDate",
+    "type": "text",
+    "label": "Date of birth",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "birth_addressCity",
+    "type": "text",
+    "label": "Place of birth: address city",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "birth_addressState",
+    "type": "text",
+    "label": "Place of birth: address state",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "birth_addressCountry",
+    "type": "text",
+    "label": "Place of birth: address country",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "age",
+    "type": "text",
+    "label": "Age (years)",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "ageMonths",
+    "type": "text",
+    "label": "Age (months, if under 1 year)",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "ageDays",
+    "type": "text",
+    "label": "Age (days, if under 1 month)",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "addressStreet",
+    "type": "text",
+    "label": "Decedent's residence address street",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "addressStreet2",
+    "type": "text",
+    "label": "Decedent's residence address apt / unit",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "addressCity",
+    "type": "text",
+    "label": "Decedent's residence address city",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "addressState",
+    "type": "text",
+    "label": "Decedent's residence address state",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "addressCounty",
+    "type": "text",
+    "label": "Decedent's residence address county",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "addressZip",
+    "type": "text",
+    "label": "Decedent's residence address zip code",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "addressIsWithinLimits",
+    "type": "text",
+    "label": "Residence inside city limits?",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "martialStatus",
+    "type": "select",
+    "label": "Marital Status",
+    "section": "Decedent's Name",
+    "choices": [
+      "Married",
+      "Widowed",
+      "Separated",
+      "Never married",
+      "Divorced",
+      "Unknown"
+    ]
+  },
+  {
+    "name": "weightEstimate",
+    "type": "text",
+    "label": "Estimated weight",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "dateOfDeath",
+    "type": "text",
+    "label": "Date of death",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "timeOfDeath",
+    "type": "time",
+    "label": "Time of Death",
+    "section": "Decedent's Name"
+  },
+  {
+    "name": "whereAreThey",
+    "type": "text",
+    "label": "Place of death (type of location)",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "pickup_addressName",
+    "type": "text",
+    "label": "Place of death / pickup location: address name",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "pickup_addressStreet",
+    "type": "text",
+    "label": "Place of death / pickup location: address street",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "pickup_addressStreet2",
+    "type": "text",
+    "label": "Place of death / pickup location: address apt / unit",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "pickup_addressCity",
+    "type": "text",
+    "label": "Place of death / pickup location: address city",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "pickup_addressState",
+    "type": "text",
+    "label": "Place of death / pickup location: address state",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "pickup_addressZip",
+    "type": "text",
+    "label": "Place of death / pickup location: address zip code",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "hasAutopsyPerformed",
+    "type": "text",
+    "label": "Was an autopsy performed?",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "mannerOfDeath",
+    "type": "autocomplete",
+    "label": "Manner of death",
+    "section": "Decedent's Name",
+    "choices": [
+      "Natural",
+      "Suicide",
+      "Could not be determined",
+      "Accident",
+      "Homicide",
+      "Pending investigation"
+    ]
+  },
+  {
+    "name": "pickup_isMedicalExaminerCase",
+    "type": "boolean",
+    "label": "Is this a Medical Examiner case?",
+    "section": "Decedent's Name"
+  },
+  {
+    "name": "pickup_medicalExaminerName",
+    "type": "text",
+    "label": "Medical Examiner Name",
+    "section": "Decedent's Name"
+  },
+  {
+    "name": "certifyingWasCoronerContacted",
+    "type": "boolean",
+    "label": "Was Coroner Contacted?",
+    "section": "Decedent's Name"
+  },
+  {
+    "name": "CoronerName",
+    "type": "text",
+    "label": "Name of Coroner ",
+    "section": "Decedent's Name"
+  },
+  {
+    "name": "occupation",
+    "type": "autocomplete",
+    "label": "Occupation",
+    "section": "Decedent's Name",
+    "label_derived": true,
+    "choices": [
+      "Teacher",
+      "Professor",
+      "Lecturer",
+      "Researcher",
+      "Librarian",
+      "Civil Engineer",
+      "Electrical Engineer",
+      "Mechanical Engineer",
+      "Chemical Engineer",
+      "Software Engineer",
+      "Computer Scientist",
+      "Data Analyst",
+      "IT Specialist",
+      "Doctor",
+      "Nurse",
+      "Pharmacist",
+      "Dentist",
+      "Physiotherapist",
+      "Psychologist",
+      "Surgeon",
+      "Lawyer",
+      "Judge",
+      "Paralegal",
+      "Police Officer",
+      "Government Official",
+      "Diplomat",
+      "Accountant",
+      "Auditor",
+      "Financial Analyst",
+      "Banker",
+      "Human Resources Specialist",
+      "Marketing Manager",
+      "Sales Representative",
+      "Artist",
+      "Graphic Designer",
+      "Photographer",
+      "Journalist",
+      "Editor",
+      "Musician",
+      "Actor",
+      "Carpenter",
+      "Plumber",
+      "Electrician",
+      "Mechanic",
+      "Welder",
+      "Chef",
+      "Pilot",
+      "Architect",
+      "Scientist",
+      "Social Worker",
+      "Farmer",
+      "Entrepreneur"
+    ]
+  },
+  {
+    "name": "industry",
+    "type": "text",
+    "label": "Industry",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "highestEducation",
+    "type": "text",
+    "label": "Highest education",
+    "section": "Decedent's Name",
+    "label_derived": true
+  },
+  {
+    "name": "fathersNameFirst",
+    "type": "text",
+    "label": "Father: name first",
+    "section": "Parents and Spouse's Details",
+    "label_derived": true
+  },
+  {
+    "name": "fathersNameMiddle",
+    "type": "text",
+    "label": "Father: name middle",
+    "section": "Parents and Spouse's Details",
+    "label_derived": true
+  },
+  {
+    "name": "fathersNameLast",
+    "type": "text",
+    "label": "Father: name last",
+    "section": "Parents and Spouse's Details",
+    "label_derived": true
+  },
+  {
+    "name": "parentBirthPlace",
+    "type": "text",
+    "label": "Fathers Birth Place",
+    "section": "Parents and Spouse's Details"
+  },
+  {
+    "name": "addl_Deceased",
+    "type": "boolean",
+    "label": "Is Deceased?",
+    "section": "Parents and Spouse's Details"
+  },
+  {
+    "name": "mothersNameFirst",
+    "type": "text",
+    "label": "Mother: name first",
+    "section": "Parents and Spouse's Details",
+    "label_derived": true
+  },
+  {
+    "name": "mothersNameMiddle",
+    "type": "text",
+    "label": "Mother: name middle",
+    "section": "Parents and Spouse's Details",
+    "label_derived": true
+  },
+  {
+    "name": "mothersNameMaiden",
+    "type": "text",
+    "label": "Mother: name maiden",
+    "section": "Parents and Spouse's Details",
+    "label_derived": true
+  },
+  {
+    "name": "parentMomBirthPlace",
+    "type": "text",
+    "label": "Mother's Birth Place",
+    "section": "Parents and Spouse's Details"
+  },
+  {
+    "name": "addl_Deceasedmom",
+    "type": "boolean",
+    "label": "Is Deceased?",
+    "section": "Parents and Spouse's Details"
+  },
+  {
+    "name": "spouse_NameFirst",
+    "type": "text",
+    "label": "Spouse: name first",
+    "section": "Parents and Spouse's Details",
+    "label_derived": true
+  },
+  {
+    "name": "spouse_NameMiddle",
+    "type": "text",
+    "label": "Spouse: name middle",
+    "section": "Parents and Spouse's Details",
+    "label_derived": true
+  },
+  {
+    "name": "spouse_NameLast",
+    "type": "text",
+    "label": "Maiden Name",
+    "section": "Parents and Spouse's Details"
+  },
+  {
+    "name": "spouse_NameMaiden",
+    "type": "text",
+    "label": "Spouse: name maiden",
+    "section": "Parents and Spouse's Details",
+    "label_derived": true
+  },
+  {
+    "name": "spouse_sameAsMain",
+    "type": "boolean",
+    "label": "Spouse Same as Main Contact",
+    "section": "Parents and Spouse's Details"
+  },
+  {
+    "name": "main_nameFirst",
+    "type": "text",
+    "label": "Main contact (informant): name first",
+    "section": "Main Contact's Details",
+    "label_derived": true
+  },
+  {
+    "name": "main_nameMiddle",
+    "type": "text",
+    "label": "Main contact (informant): name middle",
+    "section": "Main Contact's Details",
+    "label_derived": true
+  },
+  {
+    "name": "main_nameLast",
+    "type": "text",
+    "label": "Main contact (informant): name last",
+    "section": "Main Contact's Details",
+    "label_derived": true
+  },
+  {
+    "name": "main_relationship",
+    "type": "text",
+    "label": "Main contact's relationship to the decedent",
+    "section": "Main Contact's Details",
+    "label_derived": true
+  },
+  {
+    "name": "main_addressStreet",
+    "type": "text",
+    "label": "Main contact (informant): address street",
+    "section": "Main Contact's Details",
+    "label_derived": true
+  },
+  {
+    "name": "main_addressStreet2",
+    "type": "text",
+    "label": "Main contact (informant): address apt / unit",
+    "section": "Main Contact's Details",
+    "label_derived": true
+  },
+  {
+    "name": "main_addressCity",
+    "type": "text",
+    "label": "Main contact (informant): address city",
+    "section": "Main Contact's Details",
+    "label_derived": true
+  },
+  {
+    "name": "main_addressState",
+    "type": "text",
+    "label": "Main contact (informant): address state",
+    "section": "Main Contact's Details",
+    "label_derived": true
+  },
+  {
+    "name": "main_addressZip",
+    "type": "text",
+    "label": "Main contact (informant): address zip code",
+    "section": "Main Contact's Details",
+    "label_derived": true
+  },
+  {
+    "name": "main_cellPhone",
+    "type": "text",
+    "label": "Main contact's phone",
+    "section": "Main Contact's Details",
+    "label_derived": true
+  },
+  {
+    "name": "main_email",
+    "type": "text",
+    "label": "Main contact's email",
+    "section": "Main Contact's Details",
+    "label_derived": true
+  },
+  {
+    "name": "usArmedForces",
+    "type": "text",
+    "label": "Ever in US Armed Forces?",
+    "section": "US Armed Forces",
+    "label_derived": true
+  },
+  {
+    "name": "militaryVAFileNumber",
+    "type": "text",
+    "label": "Military: vafile number",
+    "section": "US Armed Forces",
+    "label_derived": true
+  },
+  {
+    "name": "militaryServiceNumber",
+    "type": "text",
+    "label": "Military: service number",
+    "section": "US Armed Forces",
+    "label_derived": true
+  },
+  {
+    "name": "militaryBranch",
+    "type": "text",
+    "label": "Military: branch",
+    "section": "US Armed Forces",
+    "label_derived": true
+  },
+  {
+    "name": "militaryDateEntered",
+    "type": "text",
+    "label": "Military: date entered",
+    "section": "US Armed Forces",
+    "label_derived": true
+  },
+  {
+    "name": "militaryDateReleased",
+    "type": "text",
+    "label": "Military: date released",
+    "section": "US Armed Forces",
+    "label_derived": true
+  },
+  {
+    "name": "militaryDischargeType",
+    "type": "text",
+    "label": "Military: discharge type",
+    "section": "US Armed Forces",
+    "label_derived": true
+  },
+  {
+    "name": "militaryConflicts",
+    "type": "text",
+    "label": "Military: conflicts",
+    "section": "US Armed Forces",
+    "label_derived": true
+  },
+  {
+    "name": "militaryHonors",
+    "type": "text",
+    "label": "Military: honors",
+    "section": "US Armed Forces",
+    "label_derived": true
+  },
+  {
+    "name": "funeralHomeLocationId",
+    "type": "selectSite",
+    "label": "Funeral Home Branch",
+    "section": "Case details"
+  },
+  {
+    "name": "caseType",
+    "type": "select",
+    "label": "Case type",
+    "section": "Case details"
+  },
+  {
+    "name": "caseNumber",
+    "type": "caseNumber",
+    "label": "Case Number",
+    "section": "Case details"
+  },
+  {
+    "name": "dateOfDisposition",
+    "type": "text",
+    "label": "Date of disposition",
+    "section": "Case details",
+    "label_derived": true
+  },
+  {
+    "name": "disposition",
+    "type": "text",
+    "label": "Method of disposition (burial, cremation...)",
+    "section": "Case details",
+    "label_derived": true
+  },
+  {
+    "name": "productDisclosure",
+    "type": "multiSelect",
+    "label": "Product disclosure",
+    "section": "Case details",
+    "label_derived": true,
+    "choices": [
+      "Lisovetsky Memorial Home, Inc. Requires refrigeration After 6 Hours",
+      "Use of Facilities for Funeral Service ($395) and Supervision of Funeral Service ($795) = $1190.00",
+      "Use of Facilities for Funeral Service ($395), Tahara Room ($500) and Supervision of Funeral Service ($795) = $1690.00",
+      "Use of Facilities for Funeral Service ($395), Visitation ($295) and Supervision of Visitation ($575) (with one night visitation), and Supervision of Funeral Service ($795) = $2060.00",
+      "Use of Facilities for Funeral Service ($395), Tahara Room ($500), Visitation ($295) and Supervision for Visitation ($575) (with one night visitation) and Supervision of Funeral Service ($795) = $2560.00",
+      "Use of Facilities for Tahara Room ($500), and Supervision of Funeral Service ($795) = $1295.00",
+      "Extra Man on House Removal - $175.00",
+      "2 Extra Men Required Due to House Removal and Morbid Obesity",
+      "Family Selected Vault",
+      "Cemetery Requires a Vault",
+      "Cemetery Requires a Grave Liner",
+      "Cemetery Requires Rough Box",
+      "Cemetery Requires Disinterment Box",
+      "Family Selected Embalming",
+      "Green-Wood Crematory Requires Rigid Container, Family Selected Cremation",
+      "Ferncliff Crematory Requires Rigid Container. Family Selected Cremation",
+      "The Casket Price Has Been Adjusted Due to a Special Size Order",
+      "Prices Have Been Adjusted Due to Customized Interior of The Casket",
+      "Prices Have Been Adjusted Due to Extra Mileage from New Jersey",
+      "Prices Have Been Adjusted Due to Extra Mileage from Albany, NY",
+      "Prices Have Been Adjusted Due to Extra Mileage from Atlantic City, NJ",
+      "Prices Have Been Adjusted Due to Extra Mileage to Cemetery Location According to the Family Request",
+      "Transfer Remains Has an Additional Fee Due to Extra Transfer from Another Funeral Home",
+      "Transfer of Remains Has an Additional Fee Due to Extra Trip to ME Office",
+      "Prices Have Been Adjusted in Order to Meet Infant Services Requirements",
+      "Prices Have Been Adjusted in Order to Meet Newborn Services Requirements",
+      "Prices Have Been Adjusted in Order to Meet Social Services Requirements",
+      "St. Spiridon Cemetery Requires Cemetery Equipment",
+      "Rosehill Cemetery Requires Rigid Container",
+      "Embalming is Required for a Shipping of Remains to Ukraine",
+      "Embalming is Required for a Shipping of Remains to Russia",
+      "Embalming is Required for a Shipping of Remains to Moldova",
+      "Embaming is Required for a Shipping of Remains to Belarus",
+      "Embalming is Required for a Shipping of Remains to Georgia",
+      "Embalming is Required for a Shipping of Remains to Uzbekistan",
+      "Embalming is Required for a Shipping of Remains to Armenia",
+      "Embalming is Required for a Shipping of Remains to Kazakhstan",
+      "Embalming is Required for a Shipping of Remains to Poland",
+      "Embalming is Required for a Shipping of Remains to Bulgaria",
+      "Outer Shipping Box is Required by the Airlines for a Shipping of Remains to Russia",
+      "Outer Shipping Box is Required by the Airlines for a Shipping of Remains to Ukraine",
+      "Outer Shipping Box is Required by the Airlines for a Shipping of Remains to Moldova",
+      "Outer Shipping Box is Required by the Airlines for a Shipping of Remains to Belarus",
+      "Outer Shipping Box is Required by the Airlines for a Shipping of Remains to Georgia",
+      "Outer Shipping Box is Required by the Airlines for a Shipping of Remains to Uzbekistan",
+      "Outer Shipping Box is Required by the Airlines for a Shipping of Remains to Armenia",
+      "Outer Shipping Box is Required by the Airlines for a Shipping of Remains to Kazakhstan",
+      "Outer Shipping Box is Required by the Airlines for a Shipping of Remains to Poland",
+      "Outer Shipping Box is Required by the Airlines for a Shipping of Remains to Bulgaria",
+      "Shipping Combo Unit is Required by Domestic Airlines",
+      "Air Tray is Required by The Airlines",
+      "Prices are Adjusted Due to The Natural Disinterment Process",
+      "Cemetery Equipment is Required Due to Use of the Vault",
+      "Family Choice of Private Autopsy",
+      "Additional Pouch Required Due to Body Condition",
+      "Vault Price has been Changed Due to Vault Company's Sunday Rate"
+    ]
+  },
+  {
+    "name": "cemetery_addressName",
+    "type": "location",
+    "label": "Name",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "cemetery_addressStreet",
+    "type": "text",
+    "label": "Address",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "cemetery_addressStreet2",
+    "type": "text",
+    "label": "Apt Number",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "cemetery_addressCity",
+    "type": "text",
+    "label": "City",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "cemetery_addressState",
+    "type": "text",
+    "label": "State",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "cemetery_addressZip",
+    "type": "text",
+    "label": "Zip",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "cemetery_addressCounty",
+    "type": "text",
+    "label": "County",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "cemeterySection",
+    "type": "text",
+    "label": "Section",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "cemeteryBlock",
+    "type": "text",
+    "label": "Block",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "cemeteryLot",
+    "type": "text",
+    "label": "Lot",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "cemeteryRow",
+    "type": "text",
+    "label": "Block",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "cemeteryGrave",
+    "type": "text",
+    "label": "Grave",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "cemeteryPhone",
+    "type": "phone",
+    "label": "Contact Phone",
+    "section": "Cemetery details"
+  },
+  {
+    "name": "crematory_addressName",
+    "type": "text",
+    "label": "Crematory: address name",
+    "section": "Crematory Details",
+    "label_derived": true
+  },
+  {
+    "name": "crematory_addressStreet",
+    "type": "text",
+    "label": "Crematory: address street",
+    "section": "Crematory Details",
+    "label_derived": true
+  },
+  {
+    "name": "crematory_addressStreet2",
+    "type": "text",
+    "label": "Crematory: address apt / unit",
+    "section": "Crematory Details",
+    "label_derived": true
+  },
+  {
+    "name": "crematory_addressCity",
+    "type": "text",
+    "label": "Crematory: address city",
+    "section": "Crematory Details",
+    "label_derived": true
+  },
+  {
+    "name": "crematory_addressState",
+    "type": "text",
+    "label": "Crematory: address state",
+    "section": "Crematory Details",
+    "label_derived": true
+  },
+  {
+    "name": "crematory_addressZip",
+    "type": "text",
+    "label": "Crematory: address zip code",
+    "section": "Crematory Details",
+    "label_derived": true
+  },
+  {
+    "name": "crematory_cellPhone",
+    "type": "phone",
+    "label": "Tel. Number",
+    "section": "Crematory Details"
+  },
+  {
+    "name": "shipIn",
+    "type": "text",
+    "label": "Ship In",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipOut",
+    "type": "text",
+    "label": "Ship Out",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipFromName",
+    "type": "text",
+    "label": "Ship From Contact Name",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipFromEmail",
+    "type": "email",
+    "label": "Ship From Contact Email",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipFromPhone",
+    "type": "phone",
+    "label": "Ship From Contact Phone",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipFromFuneralHome_addressName",
+    "type": "location",
+    "label": "Ship From Funeral Home",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipDepartureAirline",
+    "type": "text",
+    "label": "Departure Airline",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipDepartureFlight",
+    "type": "text",
+    "label": "Departure Flight Number",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipDepartureAirport",
+    "type": "text",
+    "label": "Departure Airport",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipDepartureDate",
+    "type": "date",
+    "label": "Departure Date",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipDepartureTime",
+    "type": "text",
+    "label": "Departure Time",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipToName",
+    "type": "text",
+    "label": "Ship To Contact Name",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipToEmail",
+    "type": "email",
+    "label": "Ship To Contact Email",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipToPhone",
+    "type": "phone",
+    "label": "Ship To Contact Phone",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipToFuneralHome_addressName",
+    "type": "location",
+    "label": "Ship To Funeral Home",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipArrivalAirline",
+    "type": "text",
+    "label": "Arrival Airline",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipArrivalFlight",
+    "type": "text",
+    "label": "Arrival Flight Number",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipArrivalAirport",
+    "type": "text",
+    "label": "Arrival Airport",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipArrivalDate",
+    "type": "date",
+    "label": "Arrival Date",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "shipArrivalTime",
+    "type": "text",
+    "label": "Arrival Time",
+    "section": "Ship In / Ship Out"
+  },
+  {
+    "name": "main_nameFirst",
+    "type": "text",
+    "label": "First Name",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_nameMiddle",
+    "type": "text",
+    "label": "Middle Name",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_nameLast",
+    "type": "text",
+    "label": "Last Name",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_relationship",
+    "type": "relationship",
+    "label": "Relationship",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_relationshipOther",
+    "type": "text",
+    "label": "Specify if Other",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_cellPhone",
+    "type": "phone",
+    "label": "Cell phone",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_homePhone",
+    "type": "phone",
+    "label": "Home Phone",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_email",
+    "type": "email",
+    "label": "Email",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_addressStreet",
+    "type": "location",
+    "label": "Address",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_addressStreet2",
+    "type": "text",
+    "label": "Apt Number",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_addressCity",
+    "type": "text",
+    "label": "City",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_addressState",
+    "type": "text",
+    "label": "State",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_addressZip",
+    "type": "text",
+    "label": "Zip",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_addressCountry",
+    "type": "text",
+    "label": "Zip",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_veteran",
+    "type": "select",
+    "label": "Veteran",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_sameAsDecedentAddress",
+    "type": "boolean",
+    "label": "Same as Decedent's Address",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_nok",
+    "type": "boolean",
+    "label": "Next of Kin",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "main_authorizingAgentApproval",
+    "type": "boolean",
+    "label": "Authorizing Approval of NOK",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "nokSsn",
+    "type": "ssn",
+    "label": "Next of Kin SSN",
+    "section": "Informant / Main contact"
+  },
+  {
+    "name": "spouse_sameAsMain",
+    "type": "boolean",
+    "label": "Spouse is the same person as the main contact?",
+    "section": "Informant / Main contact",
+    "label_derived": true
+  },
+  {
+    "name": "caseNumber",
+    "type": "string",
+    "label": "Case number",
+    "section": "Informant / Main contact",
+    "label_derived": true
+  },
+  {
+    "name": "additionalFamily",
+    "type": "familyTable",
+    "label": "New Field 1",
+    "section": "Additional Family"
+  }
+]

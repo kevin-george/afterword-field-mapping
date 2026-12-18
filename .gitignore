@@ -1,0 +1,6 @@
+.password
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+allowed_ips.txt
